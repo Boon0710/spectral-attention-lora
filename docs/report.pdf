@@ -1,0 +1,833 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (Spectral Anatomy of Attention \046 LoRA)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 11
+/Kids [ 4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 3485
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 670 Tm (Mathematics of Computing capstone ∑ Topic 1) Tj ET
+BT .12 .17 .23 rg /B 16 Tf 1 0 0 1 48 644 Tm (1. Motivation and syllabus connection) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 617 Tm (Attention creates a data-dependent linear combination of token features, while low-rank) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 602 Tm (adaptation \(LoRA\) restricts the change of selected model weights. Both involve low-rank) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 587 Tm (factorizations, but they concern different matrices. We ask which ranks are structural, which) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 572 Tm (depend on numerical threshold, and how well a low-rank update captures the weight change) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 557 Tm (observed in dense tuning. The artefact is a small trainable system that makes those distinctions) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 542 Tm (measurable.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 516 Tm (The project brings together the product rank inequality from linear algebra, the Frobenius-norm) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 501 Tm (approximation theorem from numerical linear algebra, and the chain rule from multivariable) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 486 Tm (calculus. The calculations are implemented by hand in NumPy, so every derivative can be checked) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 471 Tm (in isolation. Row normalization connects attention to Markov transition matrices. The same) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 456 Tm (orthogonal truncation used to approximate updates gives optimal linear reconstruction of) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 441 Tm (snapshot ensembles in proper orthogonal decomposition.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 415 Tm (Inputs are the ordered pairs of residues modulo 5. Two token positions encode operands and a) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 400 Tm (third token asks for the result. The source task is addition. Target tuning learns the modified) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 385 Tm (rule \(a+2b\) mod 5 using the same features. Each seed produces 17 training pairs, four validation) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 370 Tm (pairs and four test pairs. The data are generated offline from the seed.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 344 Tm (We compare two tuning modes from the same source checkpoint. Dense tuning modifies every) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 329 Tm (parameter. LoRA freezes the base arrays and modifies the query and value projections through two) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 314 Tm (factors per weight. Sweeping ranks gives a direct comparison with the singular energy in the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 299 Tm (dense reference update. The single small dataset allows mathematical inspection and fast reruns,) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 284 Tm (while giving only a coarse estimate of generalization.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (1 / 11) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 3014
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (2. Mathematical background ∑ Attention and) Tj ET
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 682 Tm (backpropagation) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 638 Tm (Rows of X represent tokens. In a head, WQ and WK have shape d by k and WV has shape d by v. Form) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 623 Tm (Q=XWQ, K=XWK and V=XWV. Then S=QK^T/sqrt\(k\), P=softmax_rows\(S\) and C=PV. Contexts from H heads) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 608 Tm (concatenate along their feature axis. The result passes through an output matrix and adds to X.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 593 Tm (A second residual wraps an affine/tanh/affine MLP, and a classifier reads the final token.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 567 Tm (The columns of AB belong to the image of A. Applying this fact to the transpose also bounds its) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 552 Tm (rank by rank\(B\). Hence the rank of WQ WK^T is at most k, and the rank of S is at most min\(k,) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 537 Tm (rank X\). In contrast, S=[[0,0],[0,1]] has rank one and gives det P=\(e-1\)/\(2\(1+e\)\), which is) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 522 Tm (positive. More generally the exponential of S_ij=i log t_j has entries t_j^i and is Vandermonde.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 507 Tm (Row normalization divides its determinant by positive row sums. Relative log-odds still equal) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 492 Tm (S_ij-S_iT, so the narrow score map constrains representable attention patterns even with) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 477 Tm (full-rank P.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 451 Tm (For a scalar objective with upstream gradient G on AB, product differentiation followed by a) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 436 Tm (trace rearrangement gives G B^T for A and A^T G for B. For a row softmax p, quotient) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 421 Tm (differentiation gives J=diag\(p\)-pp^T. In reverse mode J^T g=p*\(g-p^Tg\), and the gradient sums to) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 406 Tm (zero. For C=PV, the adjoints are gP=gC V^T and gV=P^T gC. For S the adjoints are gQ=gS K/sqrt\(k\)) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 391 Tm (and gK=gS^T Q/sqrt\(k\). The input receives these branches plus the residual. The elementwise) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 376 Tm (derivative of tanh is 1-tanh^2, broadcast biases sum their row derivatives, and mean) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 361 Tm (cross-entropy seeds the classifier with \(p-one_hot\)/N.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (2 / 11) Tj ET
+endstream
+endobj
+8 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 9 0 R
+>>
+endobj
+9 0 obj
+<<
+/Length 3145
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (2. Mathematical background ∑ LoRA and spectral) Tj ET
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 682 Tm (analysis) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 638 Tm (In the column convention, W=W0+cBA, c=alpha/r, with A of shape r by din and B of shape dout by) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 623 Tm (r. The increment rank is bounded by r and the trainable parameter count is r\(din+dout\). Pairing) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 608 Tm (the differential c\(dB\)Ax+cB\(dA\)x with output upstream g yields gB=c g \(Ax\)^T and gA=c B^T g x^T.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 593 Tm (With B zero, the output equals the base output and gA is zero. Gaussian A can produce a nonzero) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 578 Tm (gradient for B. The code transposes the weight update for row tokens.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 552 Tm (If G is the effective weight gradient, one simultaneous SGD step at B=0 gives B'=-eta*c*G*A^T) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 537 Tm (and A'=A. It follows that the first weight update is -eta*c^2*G*A^T*A. Matching Gram matrices) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 522 Tm (makes fixed-c updates identical. Changing the Gram matrix can change the update even with fixed) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 507 Tm (c. For Gaussian entries with variance sigma^2, E[A^T A]=r sigma^2 I. The expectation of the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 492 Tm (update can remain fixed under variance 1/r. Each realized update is still random.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 466 Tm (For singular values s_1 through s_n, truncated SVD attains squared error sum_{i>k} s_i^2. Any) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 451 Tm (rank-k competitor has at least n-k right null directions. Restricting the squared error to those) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 436 Tm (directions and applying the variational trace inequality gives the same tail as a lower bound,) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 421 Tm (proving optimality. Captured energy uses squared singular values, whereas entropy effective rank) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 406 Tm (normalizes the singular values themselves. The zero matrix has effective rank zero and undefined) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 391 Tm (normalized energy.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 365 Tm (The landmark method uses P[:,I] pinv\(P[I,I]\) P[I,:], where I selects k indices. The inner cutoff) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 350 Tm (handles singular blocks. Product rank is at most k and the same-rank SVD error is a lower bound.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 335 Tm (Approximation timings begin after P is formed.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (3 / 11) Tj ET
+endstream
+endobj
+10 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 11 0 R
+>>
+endobj
+11 0 obj
+<<
+/Length 5472
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (3. Problem-set design ∑ Attention and) Tj ET
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 682 Tm (differentiation) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 638 Tm (All twenty problems have machine-checkable outputs. Inputs are numeric dictionaries with a seed) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 623 Tm (and variant. Answers are dictionaries of arrays or scalars. The checker validates the shape and) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 608 Tm (finite real range of every required field, compares it with an oracle and tests named identities) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 593 Tm (on the submitted result. The score is the fraction of passed records. The problem passes when) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 578 Tm (all records pass.) Tj ET
+.88 .93 .97 rg 48 544 516 18 re f
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 51 552 Tm (Problem) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 175 552 Tm (Mathematical verification) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 371 552 Tm (Adversarial strategy) Tj ET
+1 1 1 rg 48 526 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 534 Tm (P01 Bilinear rank) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 534 Tm (Product equality and width bound) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 534 Tm (One query dimension or zero weights) Tj ET
+.96 .97 .98 rg 48 496 516 30 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 516 Tm (P02 Softmax rank) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 516 Tm (Stochasticity, log odds and) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 504 Tm (determinant) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 516 Tm (Repeated and near-coincident nodes) Tj ET
+1 1 1 rg 48 478 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 486 Tm (P03 Stable softmax) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 486 Tm (Row sums and shift invariance) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 486 Tm (Large or constant logits) Tj ET
+.96 .97 .98 rg 48 460 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 468 Tm (P04 Jacobian) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 468 Tm (PSD, constant null vector, adjoint) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 468 Tm (Saturated and singleton rows) Tj ET
+1 1 1 rg 48 442 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 450 Tm (P05 Context) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 450 Tm (Convex bounds and uniform mean) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 450 Tm (Constant and singleton values) Tj ET
+.96 .97 .98 rg 48 424 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 432 Tm (P06 Head derivative) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 432 Tm (Central differences and column spaces) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 432 Tm (One channel and zero input) Tj ET
+1 1 1 rg 48 406 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 414 Tm (P07 Head ordering) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 414 Tm (Paired permutation and triangle bound) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 414 Tm (A single head and a zero head) Tj ET
+.96 .97 .98 rg 48 388 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 396 Tm (P08 MLP derivative) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 396 Tm (Central differences and bias sums) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 396 Tm (Tanh saturation and zero second layer) Tj ET
+1 1 1 rg 48 370 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 378 Tm (P09 Cross-entropy) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 378 Tm (Shift invariance and zero-sum adjoint) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 378 Tm (Equal and extreme logits) Tj ET
+.96 .97 .98 rg 48 340 516 30 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 360 Tm (P10 Model derivative) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 360 Tm (Every tensor, classifier shift) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 348 Tm (symmetry) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 360 Tm (Single token and adapter) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 348 Tm (initialization) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 323 Tm (These tasks separate the effect of individual operations from the behavior of the full) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 308 Tm (classifier. For example, zero inputs suppress the head's weight derivatives, yet the value path) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 293 Tm (can pass an input derivative. A singleton softmax suppresses query and key derivatives) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 278 Tm (structurally. Such exact-zero cases help catch checks that would divide by a tiny numerical) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 263 Tm (norm.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 237 Tm (P04 checks the complete Jacobian as well as the vector-Jacobian product. A matrix can match a) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 222 Tm (derived formula and still be applied incorrectly by switching axes or contracting with the wrong) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 207 Tm (direction. The independent oracle perturbs every input entry, and the adjoint invariant ties the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 192 Tm (submitted Jacobian to the submitted reverse derivative.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (4 / 11) Tj ET
+endstream
+endobj
+12 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 13 0 R
+>>
+endobj
+13 0 obj
+<<
+/Length 5278
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (3. Problem-set design ∑ Adaptation and spectrum) Tj ET
+.88 .93 .97 rg 48 655 516 18 re f
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 51 663 Tm (Problem) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 175 663 Tm (Mathematical verification) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 371 663 Tm (Adversarial strategy) Tj ET
+1 1 1 rg 48 637 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 645 Tm (P11 Initialization) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 645 Tm (Zero A gradient and base output) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 645 Tm (Zero features and oversized rank) Tj ET
+.96 .97 .98 rg 48 607 516 30 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 627 Tm (P12 Adapter derivative) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 627 Tm (Central differences and factor) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 615 Tm (symmetry) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 627 Tm (Zero B and nonunit scale) Tj ET
+1 1 1 rg 48 589 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 597 Tm (P13 Merge and FLOPs) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 597 Tm (Absolute agreement and crossover) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 597 Tm (Rank one and zero B) Tj ET
+.96 .97 .98 rg 48 571 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 579 Tm (P14 First SGD update) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 579 Tm (Gram difference and rank tail) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 579 Tm (Matched and changed Gram) Tj ET
+1 1 1 rg 48 553 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 561 Tm (P15 Freeze) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 561 Tm (Bitwise base and quadratic descent) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 561 Tm (Zero gradient and one-ULP drift trap) Tj ET
+.96 .97 .98 rg 48 523 516 30 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 543 Tm (P16 SVD and entropy) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 543 Tm (Truncation residual and scale) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 531 Tm (invariance) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 543 Tm (Zero and tied spectrum) Tj ET
+1 1 1 rg 48 505 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 513 Tm (P17 Approximation) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 513 Tm (Rank budget and residual lower bound) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 513 Tm (Singular block and all landmarks) Tj ET
+.96 .97 .98 rg 48 487 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 495 Tm (P18 Value-output map) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 495 Tm (Width bound and associativity) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 495 Tm (Dependent values and zero output map) Tj ET
+1 1 1 rg 48 469 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 477 Tm (P19 Intrinsic rank) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 477 Tm (Monotone energy and exact teacher) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 477 Tm (Zero and insufficient-rank target) Tj ET
+.96 .97 .98 rg 48 439 516 30 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 459 Tm (P20 Markov attention) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 175 459 Tm (Left/right eigenvector identities) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 459 Tm (Uniform and nearly identity) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 371 447 Tm (probabilities) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 422 Tm (For P13 one scalar multiply and one scalar add each count as one FLOP. A dense product is) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 407 Tm (charged per input. A cached merge also incurs the one-time work of forming the update, scaling) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 392 Tm (and adding it. The factorized path incurs two extra matrix-vector products, a scale and an) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 377 Tm (addition per input. Integer crossover is the first repetition for which the cached merge is) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 362 Tm (strictly cheaper.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 336 Tm (P19 starts with a target whose singular values are constructed. Identity teacher inputs turn) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 321 Tm (squared output error into squared Frobenius reconstruction error. If r covers every nonzero) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 306 Tm (singular value, choose A from the right singular directions and B from the scaled left) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 291 Tm (directions. Lower ranks omit a known tail. The exact construction provides an oracle independent) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 276 Tm (of optimization.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 250 Tm (P20 probes a mathematical distinction between exact rank and near degeneracy. Near identity P) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 235 Tm (remains full rank, but its spectrum clusters near one. The stationary equation is difficult to) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 220 Tm (solve accurately using an undifferentiated generic numerical method.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (5 / 11) Tj ET
+endstream
+endobj
+14 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 15 0 R
+>>
+endobj
+15 0 obj
+<<
+/Length 4048
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (3. Problem-set design ∑ Generators, oracles and) Tj ET
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 682 Tm (reproducibility) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 638 Tm (Each problem runs 50 ordinary seeds and two named adversarial variants. Input fingerprints) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 623 Tm (include shapes and numerical content to detect seed variations that accidentally generate) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 608 Tm (duplicate inputs. Most ordinary arrays use bounded uniform draws, with sizes varied where the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 593 Tm (mathematical structure permits. For problems that require known singular directions, orthogonal) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 578 Tm (factors from QR are paired with a prescribed spectrum. The rank-growth problem uses small,) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 563 Tm (well-separated positive nodes in its ordinary instances. Its variants induce exact rank loss and) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 548 Tm (severe conditioning.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 522 Tm (The reference path uses scalar or direct matrix identities, an independently written unbatched) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 507 Tm (forward calculation, finite differences and known spectra. The candidate path uses the batched) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 492 Tm (model and library functions. Some core NumPy operations, such as SVD for arbitrary inputs, are) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 477 Tm (shared numerical primitives. They do not make the submitted results self-graded. For tied) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 462 Tm (singular values the checker accepts any admissible rank-k approximation with the right residual.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 436 Tm (The runner writes JSON for each instance and a summary CSV. JSON includes the instance identity,) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 421 Tm (fingerprint, elapsed time and every named check. The ordinary comparison uses an absolute floor) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 406 Tm (plus a magnitude-relative term. Mathematical integers have their own exact check. Gradient) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 391 Tm (tensors have a strict relative threshold of 10^-6 and a separate absolute criterion for zero) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 376 Tm (derivatives. Merge agreement uses absolute 10^-12 on bounded fixtures. The P14 numerical) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 361 Tm (rank-tail check tolerates rounding at a scaled 10^-12 level.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 335 Tm (Invalid answers enter a shape and type validation path. Mutations exercise missing or transposed) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 320 Tm (fields, NaN, omitted scale, wrong softmax axis, frozen drift and wrong singular tail. Complexity) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 305 Tm (is described by the number of checks per problem, whose observed maxima range from 4 to 25.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 290 Tm (Human difficulty was not measured.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 264 Tm (The reproduction command is python -m problemset.run_all --seeds 50 --output) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 249 Tm (results/checks.json. Python 3.10.4 and NumPy 2.2.6 are used locally. No task execution uses a) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 234 Tm (network service. The complete experiment requires only generated pair IDs, generated probe) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 219 Tm (sequences and the code.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (6 / 11) Tj ET
+endstream
+endobj
+16 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 17 0 R
+>>
+endobj
+17 0 obj
+<<
+/Length 3799
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (4. Results ∑ Verification and worked examples) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 663 Tm (Candidate and reference sweeps each passed 1,040 of 1,040 tasks. Every problem passed 52 of 52.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 648 Tm (Five unittest methods passed, including four different head counts with and without adapters,) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 633 Tm (all 40 adversarial fixtures, 20 generic wrong-answer mutations and nine targeted mutations.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 618 Tm (Maximum per-problem relative derivative errors on graded candidates follow.) Tj ET
+.88 .93 .97 rg 48 584 516 18 re f
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 51 592 Tm (Derivative case) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 365 592 Tm (Maximum relative error) Tj ET
+1 1 1 rg 48 566 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 574 Tm (Softmax Jacobian and adjoint) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 365 574 Tm (4.08e-11) Tj ET
+.96 .97 .98 rg 48 548 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 556 Tm (Attention projections and input) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 365 556 Tm (4.82e-10) Tj ET
+1 1 1 rg 48 530 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 538 Tm (Residual MLP and input) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 365 538 Tm (9.70e-11) Tj ET
+.96 .97 .98 rg 48 512 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 520 Tm (Cross-entropy) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 365 520 Tm (1.26e-9) Tj ET
+1 1 1 rg 48 494 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 502 Tm (Complete model and input) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 365 502 Tm (5.58e-7) Tj ET
+.96 .97 .98 rg 48 476 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 484 Tm (LoRA factors and input) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 365 484 Tm (2.17e-11) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 459 Tm (The checker suite ran in about 1.4 seconds for candidate answers and 2.3 seconds for reference) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 444 Tm (submissions. No checker approached the 10-second cap. Full training fits in CPU time) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 429 Tm (comfortably, with the longest run about 0.205 seconds on this machine. These times are) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 414 Tm (wall-clock measurements. They are not portable benchmarks.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 388 Tm (Worked example P02. Take t=[1,2] so the exponentiated rows are [1,1] and [1,2]. Normalize to get) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 373 Tm (P=[[1/2,1/2],[1/3,2/3]]. Its determinant is 1/6, so its rank is 2 despite one nonzero score) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 358 Tm (direction. Taking ratios against the last column yields relative logits 0 and -log 2.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 332 Tm (Worked example P19. Let the teacher update be diag\(4,2,0\) and c=2. Choose A as the first two) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 317 Tm (coordinate row vectors and choose B columns [2,0,0]^T and [0,1,0]^T. Matrix multiplication gives) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 302 Tm (cBA=diag\(4,2,0\). With only the first factor direction, the error is the remaining singular) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 287 Tm (value, 2. The independent numerical control observed residuals exactly 2 and 0 for ranks one and) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 272 Tm (two.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (7 / 11) Tj ET
+endstream
+endobj
+18 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 19 0 R
+>>
+endobj
+19 0 obj
+<<
+/Length 5084
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (4. Results ∑ Dense tuning, LoRA and) Tj ET
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 682 Tm (approximation) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 638 Tm (The 300-step experiment used seeds 7, 19 and 31. Every target mode started from the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 623 Tm (corresponding source checkpoint, used the same train split, and ran Adam with learning rate) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 608 Tm (.015. LoRA used c=2 for every rank. The table gives mean final percentages and dense Q/V energy) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 593 Tm (averaged across projections and seeds.) Tj ET
+.88 .93 .97 rg 48 559 516 18 re f
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 51 567 Tm (Mode) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 150 567 Tm (Trainable) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 236 567 Tm (Train accuracy) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 326 567 Tm (Validation) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 414 567 Tm (Test) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 488 567 Tm (Energy) Tj ET
+1 1 1 rg 48 541 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 549 Tm (Dense) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 150 549 Tm (4021) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 236 549 Tm (100.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 326 549 Tm (8.3%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 414 549 Tm (0.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 488 549 Tm () Tj ET
+.96 .97 .98 rg 48 523 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 531 Tm (Rank 1) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 150 531 Tm (144) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 236 531 Tm (72.5%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 326 531 Tm (0.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 414 531 Tm (8.3%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 488 531 Tm (76.9%) Tj ET
+1 1 1 rg 48 505 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 513 Tm (Rank 2) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 150 513 Tm (288) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 236 513 Tm (98.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 326 513 Tm (0.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 414 513 Tm (8.3%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 488 513 Tm (91.1%) Tj ET
+.96 .97 .98 rg 48 487 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 495 Tm (Rank 4) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 150 495 Tm (576) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 236 495 Tm (100.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 326 495 Tm (0.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 414 495 Tm (8.3%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 488 495 Tm (98.8%) Tj ET
+1 1 1 rg 48 469 516 18 re f
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 51 477 Tm (Rank 8) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 150 477 Tm (1152) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 236 477 Tm (100.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 326 477 Tm (0.0%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 414 477 Tm (8.3%) Tj ET
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 488 477 Tm (100.0%) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 452 Tm (Each LoRA rank had test outcomes of 0%, 0% and 25% in some order. Uniform random prediction has) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 437 Tm (expected accuracy 20% on five classes. The source also reached 100% training accuracy in every) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 422 Tm (seed and 0% test accuracy. Held-out results primarily demonstrate the limits of these runs. Rank) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 407 Tm (two had the lowest mean test loss among LoRA ranks \(15.21\), but the test data are descriptive) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 392 Tm (and were never used to select a model. The fine-tuning comparison changes the accessible) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 377 Tm (parameter set as well as the factorization. A Q/V-only dense ablation could isolate that) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 362 Tm (distinction in another study.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 336 Tm (For the 16-token probe on seed 7 source head 0, the rank-4 SVD error was .0845 and the landmark) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 321 Tm (error 1.5204. Rank 8 reduced them to .0340 and .4725. These approximation calls took tens of) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 306 Tm (microseconds. At the end of dense tuning, the corresponding long-probe attention matrices had) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 291 Tm (numerical rank 16 on all three seeds and effective ranks approximately 4.34, 4.42 and 4.25.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 276 Tm (Their QK and VO products had rank 12. The attention singular spectra exhibit concentration even) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 261 Tm (when the numerical rank is full.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (8 / 11) Tj ET
+endstream
+endobj
+20 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 21 0 R
+>>
+endobj
+21 0 obj
+<<
+/Length 3351
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (5. Discovery log ∑ Hypotheses and numerical dead) Tj ET
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 682 Tm (ends) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 638 Tm (First-step scaling appeared rank-independent if the explicit multiplier c was held fixed.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 623 Tm (Deriving the first SGD step retained a Gram matrix. The controlled scalar calculation returned) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 608 Tm (-.1 before and after adding a zero row to A. Adding a unit row instead returned -.2. This test) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 593 Tm (identifies the missing initialization condition. The lecturer should confirm whether the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 578 Tm (assignment intended a matched Gram action or an expectation under normalized random) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 563 Tm (initialization.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 537 Tm (During development the candidate sweep first passed 1,039 of 1,040 tasks. The near-identity) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 522 Tm (stationary calculation returned the wrong vector by about 5.60e-5 even though its linear) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 507 Tm (residual was on the order of 1e-16. A direct equality test on the rounded P was another dead end) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 492 Tm (because shifted exponential row sums can accumulate in different orders. Checking the symmetric) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 477 Tm (logit matrix and row multisets establishes equal exact normalizers. The checker now computes the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 462 Tm (uniform stationary distribution for that case, and the rerun passed.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 436 Tm (The reference sweep independently failed a rank invariant on P14 when a different multiplication) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 421 Tm (order created an extra tiny singular component. The exact rank bound followed from the algebra.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 406 Tm (The result led to a scaled Frobenius tail criterion on the submitted update, which represents) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 391 Tm (the correct numerical statement. Both candidate and reference runs then passed.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 365 Tm (These episodes illustrate why the invariant should follow the mathematical structure. A small) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 350 Tm (linear residual can be compatible with a sizable forward error in an ill-conditioned system.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 335 Tm (Conversely, a tiny nonzero trailing singular value can reflect rounding instead of a meaningful) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 320 Tm (additional direction. Recording the residual, cutoff and variant lets the reader diagnose the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 305 Tm (two cases.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (9 / 11) Tj ET
+endstream
+endobj
+22 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 23 0 R
+>>
+endobj
+23 0 obj
+<<
+/Length 3698
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (5. Discovery log ∑ Cross-domain connection and) Tj ET
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 682 Tm (interpretation) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 638 Tm (Consider P as the transition of a finite Markov chain. Multiplying by the constant vector yields) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 623 Tm (P1=1 because total outgoing probability is one. The maximum absolute row sum is one, so no) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 608 Tm (eigenvalue has modulus above one. For strictly positive transition probabilities,) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 593 Tm (Perron-Frobenius theory establishes uniqueness of the stationary probability vector and a strict) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 578 Tm (gap in eigenvalue modulus. The leading eigenvector on the right is constant. The stationary) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 563 Tm (distribution acts from the left.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 537 Tm (For the nearly one-hot example with equally strong diagonal logits D, write a=exp\(-D\). Then P is) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 522 Tm (the sum of the identity scaled by \(1-a\)/\(1+\(T-1\)a\) and the all-ones matrix scaled by) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 507 Tm (a/\(1+\(T-1\)a\). The constant eigenvalue is one and each orthogonal direction shares the first) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 492 Tm (coefficient. Those eigenvalues are positive and equal the singular values of the symmetric) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 477 Tm (matrix. As D increases, the system approaches identity and all singular values approach one. For) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 462 Tm (uniform rows the matrix instead projects onto the constant direction and has rank one. The two) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 447 Tm (examples show why spectral concentration must be examined case by case.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 421 Tm (A second connection is the use of the same truncated SVD in proper orthogonal decomposition.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 406 Tm (Minimizing reconstruction energy across a matrix of snapshots uses the same tail-energy) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 391 Tm (objective as compressing the update. In the experiments, high captured weight energy was) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 376 Tm (compatible with poor held-out performance. The SVD theorem quantifies reconstruction of a) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 361 Tm (specific matrix. It does not quantify classification on unseen modular pairs.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 335 Tm (The landmark experiment similarly exposed the limits of a rank budget alone. A larger budget did) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 320 Tm (not always improve the fixed-landmark approximation. For seed 7 source head 0 on the long probe,) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 305 Tm (the landmark error rose from 1.248 at rank one to 1.520 at rank four. The landmark formula can) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 290 Tm (amplify weak directions of its inner block. Testing different landmarks or a different task is) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 275 Tm (outside the scope of these measurements.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (10 / 11) Tj ET
+endstream
+endobj
+24 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 25 0 R
+>>
+endobj
+25 0 obj
+<<
+/Length 2322
+>>
+stream
+BT .12 .32 .50 rg /B 9 Tf 1 0 0 1 48 754 Tm (MATHEMATICS OF COMPUTING  /  CAPSTONE TOPIC 1) Tj ET
+.75 .81 .87 RG 48 742 m 564 742 l S
+BT .12 .17 .23 rg /B 22 Tf 1 0 0 1 48 707 Tm (6. Individual contributions) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 663 Tm (Individual attribution requires the group's verified records. No individual contribution) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 648 Tm (information was supplied with the project specification. Group members should record the) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 633 Tm (components they implemented, the verification they performed, and which mathematical result they) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 618 Tm (can defend. The defense notes provide questions and worked examples spanning the components.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 592 Tm (The assignment lists group registration and proposal at week 7, artefact and five working) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 577 Tm (problems at week 9, fifteen problems and a generator at week 11, freeze at week 14, and final) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 562 Tm (presentation and questioning at week 15. This package records the artifacts available now.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 547 Tm (Historical milestones and oral participation require individual or group evidence.) Tj ET
+BT .12 .17 .23 rg /B 16 Tf 1 0 0 1 48 521 Tm (References) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 494 Tm (1. Mathematics of Computing, Capstone Project Topics, Sections 1ñ4, supplied assignment.) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 475 Tm (2. Bhojanapalli, Yun, Rawat, Reddi and Kumar \(2020\), Low-Rank Bottleneck in Multi-Head Attention) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 460 Tm (Models, PMLR 119, 864ñ873. https://proceedings.mlr.press/v119/bhojanapalli20a.html) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 441 Tm (3. Project1 Learning Guide, supplied educational reference. The companion implementation guide) Tj ET
+BT .12 .17 .23 rg /R 11 Tf 1 0 0 1 48 426 Tm (derives the formulas for the actual code and contains all twenty worked answers.) Tj ET
+.75 .81 .87 RG 48 43 m 564 43 l S
+BT .12 .17 .23 rg /R 9 Tf 1 0 0 1 48 28 Tm (Spectral Anatomy of Attention & LoRA) Tj ET
+BT .12 .17 .23 rg /B 9 Tf 1 0 0 1 518 28 Tm (11 / 11) Tj ET
+endstream
+endobj
+xref
+0 26
+0000000000 65535 f 
+0000000015 00000 n 
+0000000103 00000 n 
+0000000231 00000 n 
+0000000280 00000 n 
+0000000577 00000 n 
+0000004114 00000 n 
+0000004411 00000 n 
+0000007477 00000 n 
+0000007774 00000 n 
+0000010971 00000 n 
+0000011270 00000 n 
+0000016795 00000 n 
+0000017094 00000 n 
+0000022425 00000 n 
+0000022724 00000 n 
+0000026825 00000 n 
+0000027124 00000 n 
+0000030976 00000 n 
+0000031275 00000 n 
+0000036412 00000 n 
+0000036711 00000 n 
+0000040115 00000 n 
+0000040414 00000 n 
+0000044165 00000 n 
+0000044464 00000 n 
+trailer
+<<
+/Size 26
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+46839
+%%EOF

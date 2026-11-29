@@ -1,0 +1,21 @@
+problem,title,passed,total,pass_rate,checks,max_seconds
+P01,Bilinear and logit rank,52,52,1.0,6,0.0004031999851576984
+P02,Rank after softmax,52,52,1.0,8,0.000503200019011274
+P03,Stable row softmax,52,52,1.0,5,0.00019359998987056315
+P04,Softmax Jacobian and reverse mode,52,52,1.0,5,0.00427149998722598
+P05,Convex attention context,52,52,1.0,5,0.00021779999951831996
+P06,Attention derivatives,52,52,1.0,6,0.007508899987442419
+P07,Multi-head ordering,52,52,1.0,4,0.00012799998512491584
+P08,Residual MLP derivatives,52,52,1.0,7,0.0017499999958090484
+P09,Cross-entropy,52,52,1.0,5,0.00048260000767186284
+P10,Complete model derivatives,52,52,1.0,25,0.01874099997803569
+P11,Adapter size and zero initialization,52,52,1.0,8,0.0002452000044286251
+P12,LoRA derivatives,52,52,1.0,5,0.0007456999737769365
+P13,Merge equivalence and FLOPs,52,52,1.0,6,0.00011399999493733048
+P14,First SGD step,52,52,1.0,4,0.0001236999814864248
+P15,Frozen parameters,52,52,1.0,6,0.00014359998749569058
+P16,Eckart–Young and effective rank,52,52,1.0,8,0.00029769999673590064
+P17,Attention approximation,52,52,1.0,7,0.00021430000197142363
+P18,Value-output map,52,52,1.0,5,0.0001289999927394092
+P19,Intrinsic rank and exact teacher,52,52,1.0,7,0.0004776999994646758
+P20,Markov attention,52,52,1.0,10,0.0002772999869193882
