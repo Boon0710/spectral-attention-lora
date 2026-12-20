@@ -32,6 +32,23 @@ def nystrom(p, indices):
     return p[:,indices] @ np.linalg.pinv(block, rcond=1e-12) @ p[indices,:]
 
 
+def stationary(p):
+    """Stationary row vector of an irreducible stochastic matrix.
+
+    Grassmann-Taksar-Heyman elimination removes one state at a time. It only adds,
+    multiplies and divides nonnegative numbers, so no digits cancel, even when P is
+    close to the identity and solving pi(P - I) = 0 directly is ill-conditioned.
+    """
+    a = p.copy()
+    for k in range(len(a)-1,0,-1):
+        a[:k,k] /= a[k,:k].sum()
+        a[:k,:k] += np.outer(a[:k,k],a[k,:k])
+    pi = np.ones(len(a))
+    for k in range(1,len(a)):
+        pi[k] = pi[:k] @ a[:k,k]
+    return pi/pi.sum()
+
+
 def teacher(delta, r, c):
     u,s,vt = np.linalg.svd(delta, full_matrices=False)
     k = min(r,len(s))

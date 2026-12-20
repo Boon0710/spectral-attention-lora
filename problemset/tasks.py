@@ -96,14 +96,15 @@ def generate(i,seed,variant="ordinary"):
         c = 3.25 if variant=="omit_scaling_trap" else 1.7+seed%5/10
         data = dict(A=a,B=b,X=x,W=n(3,2),G=n(t,2),C=c,N=1+seed%12)
     elif i==14:
-        a = n(1+seed%3,3)
+        # Both dimensions exceed every r, so the bound rank(update) <= r can fail.
+        a = n(1+seed%3,5)
         if variant=="matched_gram":
-            extra = np.zeros((1,3))
+            extra = np.zeros((1,5))
         elif variant=="different_gram":
             extra = a[:1].copy()
         else:
-            extra = n(1,3)
-        data = dict(A=a,A2=np.concatenate((a,extra)),G=n(2,3),C=1.7,eta=.15)
+            extra = n(1,5)
+        data = dict(A=a,A2=np.concatenate((a,extra)),G=n(4,5),C=1.7,eta=.15)
     elif i==15:
         a,base,target = n(2,3),n(2,3),n(2,3)
         if variant=="zero_gradient": target = a.copy()

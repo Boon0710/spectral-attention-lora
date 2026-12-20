@@ -3,7 +3,7 @@ import numpy as np
 from problemset.answers import answer
 from problemset.checkers import check
 from problemset.tasks import EDGES, TITLES, generate
-from src.attention_lora import model, ops
+from src.attention_lora import model, ops, spectral
 from src.attention_lora.data import samples
 
 
@@ -55,6 +55,28 @@ class MathematicalChecks(unittest.TestCase):
                 key = next(iter(submitted))
                 submitted[key] = np.asarray(submitted[key],dtype=float)+2
                 self.assertFalse(check(submitted,task)["passed"])
+
+    def test_stationary_vector_of_nearly_reducible_chains(self):
+        # Two states with exit probabilities a and b have pi = (b, a)/(a + b).
+        for a,b in ((.3,.1),(1e-12,3e-12),(1e-15,1e-13)):
+            with self.subTest(a=a,b=b):
+                pi = spectral.stationary(np.array([[1-a,a],[b,1-b]]))
+                np.testing.assert_allclose(pi,np.array([b,a])/(a+b),rtol=1e-12,atol=0)
+        for seed in range(10):
+            p = ops.softmax(generate(20,seed,"nearly_identity").inputs["Z"])
+            np.testing.assert_allclose(spectral.stationary(p),1/len(p),rtol=1e-12,atol=0)
+
+    def test_first_update_rank_check_can_fail_for_every_adapter_rank(self):
+        for seed in range(3):
+            task = generate(14,seed)
+            submitted = answer(task)
+            r = len(task.inputs["A"])
+            u,s,vt = np.linalg.svd(submitted["A"],full_matrices=False)
+            s[r] = .1*s[0]
+            submitted["A"] = (u*s)@vt
+            tail = [v for v in check(submitted,task)["invariants"] if v["name"]=="first update rank tail"]
+            with self.subTest(r=r):
+                self.assertFalse(tail[0]["passed"])
 
     def test_targeted_mutants(self):
         mutations = (
