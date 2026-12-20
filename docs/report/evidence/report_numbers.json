@@ -1,0 +1,1901 @@
+{
+ "candidate": {
+  "python": "3.10.4",
+  "numpy": "2.2.6",
+  "seconds": 0.43359375,
+  "passed": 1040,
+  "total": 1040,
+  "problems": {
+   "P01": {
+    "title": "Bilinear and logit rank",
+    "passed": 52,
+    "total": 52,
+    "checks": 6,
+    "edge_passed": 2,
+    "max_ms": 0.10395800927653909,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     3.884264852700877e-08,
+     {
+      "check": "answer S",
+      "seed": 11,
+      "variant": "ordinary",
+      "measured": 2.220446049250313e-16,
+      "tolerance": 5.716515565889778e-09
+     }
+    ]
+   },
+   "P02": {
+    "title": "Rank after softmax",
+    "passed": 52,
+    "total": 52,
+    "checks": 8,
+    "edge_passed": 2,
+    "max_ms": 0.06566703086718917,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.0006128163653707801,
+     {
+      "check": "near-coincident singular direction",
+      "seed": 1,
+      "variant": "close_nodes",
+      "measured": 6.128163653707801e-16,
+      "tolerance": 1e-12
+     }
+    ]
+   },
+   "P03": {
+    "title": "Stable row softmax",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.040790997445583344,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     3.108378378348994e-06,
+     {
+      "check": "row shift",
+      "seed": 10,
+      "variant": "ordinary",
+      "measured": 1.9595436384634013e-14,
+      "tolerance": 6.3040704828998555e-09
+     }
+    ]
+   },
+   "P04": {
+    "title": "Softmax Jacobian and reverse mode",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.8390000439248979,
+    "worst_gradient": [
+     4.04024004025142e-05,
+     {
+      "check": "central difference G",
+      "seed": 8,
+      "variant": "ordinary",
+      "measured": 4.04024004025142e-11,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     1.3139366002297128e-06,
+     {
+      "check": "PSD",
+      "seed": 18,
+      "variant": "ordinary",
+      "measured": 1.313936600229713e-16,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P05": {
+    "title": "Convex attention context",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.04420900950208306,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     1.1102230246251565e-06,
+     {
+      "check": "convex upper limit",
+      "seed": 0,
+      "variant": "constant_values",
+      "measured": 1.1102230246251565e-16,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P06": {
+    "title": "Attention derivatives",
+    "passed": 52,
+    "total": 52,
+    "checks": 6,
+    "edge_passed": 2,
+    "max_ms": 2.1589999669231474,
+    "worst_gradient": [
+     0.00048143234596059015,
+     {
+      "check": "central difference Q",
+      "seed": 4,
+      "variant": "ordinary",
+      "measured": 4.814323459605901e-10,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     4.0937654392150534e-07,
+     {
+      "check": "value factor chain",
+      "seed": 21,
+      "variant": "ordinary",
+      "measured": 2.2967738821932926e-15,
+      "tolerance": 5.610418858374261e-09
+     }
+    ]
+   },
+   "P07": {
+    "title": "Multi-head ordering",
+    "passed": 52,
+    "total": 52,
+    "checks": 4,
+    "edge_passed": 2,
+    "max_ms": 0.03166700480505824,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     3.226417919483092e-08,
+     {
+      "check": "answer perm",
+      "seed": 8,
+      "variant": "ordinary",
+      "measured": 2.220446049250313e-16,
+      "tolerance": 6.882078220065345e-09
+     }
+    ]
+   },
+   "P08": {
+    "title": "Residual MLP derivatives",
+    "passed": 52,
+    "total": 52,
+    "checks": 7,
+    "edge_passed": 2,
+    "max_ms": 0.30754099134355783,
+    "worst_gradient": [
+     0.00015641595225214606,
+     {
+      "check": "central difference b1",
+      "seed": 25,
+      "variant": "ordinary",
+      "measured": 1.5641595225214606e-10,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     0.0,
+     {
+      "check": "residual gradient",
+      "seed": 1,
+      "variant": "zero_second",
+      "measured": 0.0,
+      "tolerance": 7.618806611458122e-09
+     }
+    ]
+   },
+   "P09": {
+    "title": "Cross-entropy",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.14337501488626003,
+    "worst_gradient": [
+     0.0012623787031655754,
+     {
+      "check": "central difference G",
+      "seed": 1,
+      "variant": "extreme",
+      "measured": 1.2623787031655755e-09,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     1.7543130223430965e-06,
+     {
+      "check": "constant shift",
+      "seed": 48,
+      "variant": "ordinary",
+      "measured": 1.7985612998927536e-14,
+      "tolerance": 1.0252225668886378e-08
+     }
+    ]
+   },
+   "P10": {
+    "title": "Complete model derivatives",
+    "passed": 52,
+    "total": 52,
+    "checks": 25,
+    "edge_passed": 2,
+    "max_ms": 10.874375002458692,
+    "worst_gradient": [
+     0.5577177278575601,
+     {
+      "check": "central difference 0QA",
+      "seed": 39,
+      "variant": "ordinary",
+      "measured": 5.577177278575601e-07,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     2.7755575615628914e-06,
+     {
+      "check": "classifier weight shift symmetry",
+      "seed": 9,
+      "variant": "ordinary",
+      "measured": 2.7755575615628914e-16,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P11": {
+    "title": "Adapter size and zero initialization",
+    "passed": 52,
+    "total": 52,
+    "checks": 8,
+    "edge_passed": 2,
+    "max_ms": 0.10549998842179775,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     3.026466592079396e-08,
+     {
+      "check": "answer B",
+      "seed": 1,
+      "variant": "oversized_rank",
+      "measured": 2.220446049250313e-16,
+      "tolerance": 7.336760481881645e-09
+     }
+    ]
+   },
+   "P12": {
+    "title": "LoRA derivatives",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.3036670386791229,
+    "worst_gradient": [
+     4.9768541975709864e-05,
+     {
+      "check": "central difference B",
+      "seed": 4,
+      "variant": "ordinary",
+      "measured": 4.9768541975709865e-11,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     1.6921837572852066e-07,
+     {
+      "check": "factor gauge symmetry",
+      "seed": 3,
+      "variant": "ordinary",
+      "measured": 1.1796119636642288e-16,
+      "tolerance": 6.97094484322847e-10
+     }
+    ]
+   },
+   "P13": {
+    "title": "Merge equivalence and FLOPs",
+    "passed": 52,
+    "total": 52,
+    "checks": 6,
+    "edge_passed": 2,
+    "max_ms": 0.04641700070351362,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.0004440892098500626,
+     {
+      "check": "absolute merge agreement",
+      "seed": 15,
+      "variant": "ordinary",
+      "measured": 4.440892098500626e-16,
+      "tolerance": 1e-12
+     }
+    ]
+   },
+   "P14": {
+    "title": "First SGD step",
+    "passed": 52,
+    "total": 52,
+    "checks": 4,
+    "edge_passed": 2,
+    "max_ms": 0.05258299643173814,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.00010890414673458421,
+     {
+      "check": "first update rank tail",
+      "seed": 8,
+      "variant": "ordinary",
+      "measured": 1.0890414673458421e-16,
+      "tolerance": 1e-12
+     }
+    ]
+   },
+   "P15": {
+    "title": "Frozen parameters",
+    "passed": 52,
+    "total": 52,
+    "checks": 6,
+    "edge_passed": 2,
+    "max_ms": 0.05212501855567098,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     6.066979477294858e-08,
+     {
+      "check": "answer loss",
+      "seed": 4,
+      "variant": "ordinary",
+      "measured": 3.3306690738754696e-16,
+      "tolerance": 5.489830790330194e-09
+     }
+    ]
+   },
+   "P16": {
+    "title": "Eckart\u2013Young and effective rank",
+    "passed": 52,
+    "total": 52,
+    "checks": 8,
+    "edge_passed": 2,
+    "max_ms": 0.07212499622255564,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     4.072208019868073e-07,
+     {
+      "check": "answer reconstruct",
+      "seed": 7,
+      "variant": "ordinary",
+      "measured": 6.8833827526759706e-15,
+      "tolerance": 1.690331809940046e-08
+     }
+    ]
+   },
+   "P17": {
+    "title": "Attention approximation",
+    "passed": 52,
+    "total": 52,
+    "checks": 7,
+    "edge_passed": 2,
+    "max_ms": 0.20716595463454723,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     6.272292583349264e-06,
+     {
+      "check": "answer error",
+      "seed": 30,
+      "variant": "ordinary",
+      "measured": 1.5702994460298214e-12,
+      "tolerance": 2.503549420188745e-07
+     }
+    ]
+   },
+   "P18": {
+    "title": "Value-output map",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.20283396588638425,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     7.78661645850323e-08,
+     {
+      "check": "answer Y",
+      "seed": 39,
+      "variant": "ordinary",
+      "measured": 3.469446951953614e-17,
+      "tolerance": 4.455654096285773e-10
+     }
+    ]
+   },
+   "P19": {
+    "title": "Intrinsic rank and exact teacher",
+    "passed": 52,
+    "total": 52,
+    "checks": 7,
+    "edge_passed": 2,
+    "max_ms": 0.09795901132747531,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     4.364623400121276e-05,
+     {
+      "check": "answer residual",
+      "seed": 32,
+      "variant": "ordinary",
+      "measured": 4.364623400121538e-15,
+      "tolerance": 1.0000000000000601e-10
+     }
+    ]
+   },
+   "P20": {
+    "title": "Markov attention",
+    "passed": 52,
+    "total": 52,
+    "checks": 10,
+    "edge_passed": 2,
+    "max_ms": 0.11395802721381187,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     1.1102230246251565e-05,
+     {
+      "check": "unit spectral radius",
+      "seed": 30,
+      "variant": "ordinary",
+      "measured": 1.1102230246251565e-15,
+      "tolerance": 1e-10
+     }
+    ]
+   }
+  }
+ },
+ "reference": {
+  "python": "3.10.4",
+  "numpy": "2.2.6",
+  "seconds": 0.7308503750246018,
+  "passed": 1040,
+  "total": 1040,
+  "problems": {
+   "P01": {
+    "title": "Bilinear and logit rank",
+    "passed": 52,
+    "total": 52,
+    "checks": 6,
+    "edge_passed": 2,
+    "max_ms": 0.12162502389401197,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     3.455624057078407e-08,
+     {
+      "check": "bilinear evaluation",
+      "seed": 47,
+      "variant": "ordinary",
+      "measured": 1.1102230246251565e-16,
+      "tolerance": 3.212800369157651e-09
+     }
+    ]
+   },
+   "P02": {
+    "title": "Rank after softmax",
+    "passed": 52,
+    "total": 52,
+    "checks": 8,
+    "edge_passed": 2,
+    "max_ms": 0.06308301817625761,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.0006124456315659851,
+     {
+      "check": "near-coincident singular direction",
+      "seed": 1,
+      "variant": "close_nodes",
+      "measured": 6.124456315659852e-16,
+      "tolerance": 1e-12
+     }
+    ]
+   },
+   "P03": {
+    "title": "Stable row softmax",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.03670796286314726,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     3.1171839828202376e-06,
+     {
+      "check": "row shift",
+      "seed": 10,
+      "variant": "ordinary",
+      "measured": 1.965094753586527e-14,
+      "tolerance": 6.3040704828998555e-09
+     }
+    ]
+   },
+   "P04": {
+    "title": "Softmax Jacobian and reverse mode",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.7546250126324594,
+    "worst_gradient": [
+     0.0,
+     {
+      "check": "central difference G",
+      "seed": 1,
+      "variant": "singleton",
+      "measured": 0.0,
+      "tolerance": 1e-10
+     }
+    ],
+    "worst_other": [
+     0.16653373124952964,
+     {
+      "check": "constant null direction",
+      "seed": 3,
+      "variant": "ordinary",
+      "measured": 1.6653373124952964e-11,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P05": {
+    "title": "Convex attention context",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.0397089752368629,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     1.1102230246251565e-06,
+     {
+      "check": "convex upper limit",
+      "seed": 0,
+      "variant": "constant_values",
+      "measured": 1.1102230246251565e-16,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P06": {
+    "title": "Attention derivatives",
+    "passed": 52,
+    "total": 52,
+    "checks": 6,
+    "edge_passed": 2,
+    "max_ms": 2.6162919821217656,
+    "worst_gradient": [
+     0.0,
+     {
+      "check": "central difference X",
+      "seed": 1,
+      "variant": "zero_input",
+      "measured": 0.0,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     0.012697740629703356,
+     {
+      "check": "query factor chain",
+      "seed": 4,
+      "variant": "ordinary",
+      "measured": 2.039526100089395e-12,
+      "tolerance": 1.6062118132405435e-10
+     }
+    ]
+   },
+   "P07": {
+    "title": "Multi-head ordering",
+    "passed": 52,
+    "total": 52,
+    "checks": 4,
+    "edge_passed": 2,
+    "max_ms": 0.030959025025367737,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.0,
+     {
+      "check": "sum of norm bounds",
+      "seed": 1,
+      "variant": "zero_head",
+      "measured": 0.0,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P08": {
+    "title": "Residual MLP derivatives",
+    "passed": 52,
+    "total": 52,
+    "checks": 7,
+    "edge_passed": 2,
+    "max_ms": 0.28145802207291126,
+    "worst_gradient": [
+     0.0,
+     {
+      "check": "central difference X",
+      "seed": 1,
+      "variant": "zero_second",
+      "measured": 0.0,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     0.02789874132286705,
+     {
+      "check": "broadcast first bias",
+      "seed": 25,
+      "variant": "ordinary",
+      "measured": 1.3897764883363806e-11,
+      "tolerance": 4.981502470856124e-10
+     }
+    ]
+   },
+   "P09": {
+    "title": "Cross-entropy",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.1318339491263032,
+    "worst_gradient": [
+     0.0,
+     {
+      "check": "central difference G",
+      "seed": 1,
+      "variant": "extreme",
+      "measured": 0.0,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     0.4440892098500626,
+     {
+      "check": "zero-sum gradient",
+      "seed": 27,
+      "variant": "ordinary",
+      "measured": 4.440892098500626e-11,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P10": {
+    "title": "Complete model derivatives",
+    "passed": 52,
+    "total": 52,
+    "checks": 25,
+    "edge_passed": 2,
+    "max_ms": 6.108583998866379,
+    "worst_gradient": [
+     0.0,
+     {
+      "check": "central difference X",
+      "seed": 1,
+      "variant": "adapter_initialization",
+      "measured": 0.0,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     0.4440886547385503,
+     {
+      "check": "classifier weight shift symmetry",
+      "seed": 13,
+      "variant": "ordinary",
+      "measured": 4.440886547385503e-11,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P11": {
+    "title": "Adapter size and zero initialization",
+    "passed": 52,
+    "total": 52,
+    "checks": 8,
+    "edge_passed": 2,
+    "max_ms": 0.09874999523162842,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.0,
+     {
+      "check": "update rank",
+      "seed": 1,
+      "variant": "oversized_rank",
+      "measured": 0.0,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P12": {
+    "title": "LoRA derivatives",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.2025000285357237,
+    "worst_gradient": [
+     0.0,
+     {
+      "check": "central difference B",
+      "seed": 1,
+      "variant": "omit_scaling_trap",
+      "measured": 0.0,
+      "tolerance": 1e-06
+     }
+    ],
+    "worst_other": [
+     0.04901608378434894,
+     {
+      "check": "factor gauge symmetry",
+      "seed": 4,
+      "variant": "ordinary",
+      "measured": 1.1205527825075556e-11,
+      "tolerance": 2.2860920252983435e-10
+     }
+    ]
+   },
+   "P13": {
+    "title": "Merge equivalence and FLOPs",
+    "passed": 52,
+    "total": 52,
+    "checks": 6,
+    "edge_passed": 2,
+    "max_ms": 0.03504200140014291,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.0,
+     {
+      "check": "previous repetition not cheaper",
+      "seed": 1,
+      "variant": "zero_B",
+      "measured": 0.0,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P14": {
+    "title": "First SGD step",
+    "passed": 52,
+    "total": 52,
+    "checks": 4,
+    "edge_passed": 2,
+    "max_ms": 0.03733299672603607,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.000160685918356651,
+     {
+      "check": "first update rank tail",
+      "seed": 1,
+      "variant": "different_gram",
+      "measured": 1.6068591835665098e-16,
+      "tolerance": 1e-12
+     }
+    ]
+   },
+   "P15": {
+    "title": "Frozen parameters",
+    "passed": 52,
+    "total": 52,
+    "checks": 6,
+    "edge_passed": 2,
+    "max_ms": 0.03970804391428828,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.0,
+     {
+      "check": "reported objective",
+      "seed": 1,
+      "variant": "frozen_drift_trap",
+      "measured": 0.0,
+      "tolerance": 2.369818734870901e-09
+     }
+    ]
+   },
+   "P16": {
+    "title": "Eckart\u2013Young and effective rank",
+    "passed": 52,
+    "total": 52,
+    "checks": 8,
+    "edge_passed": 2,
+    "max_ms": 0.05962501745671034,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     9.887375990478773e-06,
+     {
+      "check": "discarded energy",
+      "seed": 14,
+      "variant": "ordinary",
+      "measured": 9.887375990478772e-16,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P17": {
+    "title": "Attention approximation",
+    "passed": 52,
+    "total": 52,
+    "checks": 7,
+    "edge_passed": 2,
+    "max_ms": 0.10579201625660062,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     1.2783974245133964e-38,
+     {
+      "check": "SVD optimality",
+      "seed": 0,
+      "variant": "singular_landmarks",
+      "measured": 1.2783974245133964e-48,
+      "tolerance": 1e-10
+     }
+    ]
+   },
+   "P18": {
+    "title": "Value-output map",
+    "passed": 52,
+    "total": 52,
+    "checks": 5,
+    "edge_passed": 2,
+    "max_ms": 0.1537090283818543,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     7.007954812652911e-08,
+     {
+      "check": "context associativity",
+      "seed": 39,
+      "variant": "ordinary",
+      "measured": 3.122502256758253e-17,
+      "tolerance": 4.4556540962857716e-10
+     }
+    ]
+   },
+   "P19": {
+    "title": "Intrinsic rank and exact teacher",
+    "passed": 52,
+    "total": 52,
+    "checks": 7,
+    "edge_passed": 2,
+    "max_ms": 0.05616695852950215,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     0.0,
+     {
+      "check": "teacher residual",
+      "seed": 1,
+      "variant": "below_rank",
+      "measured": 0.0,
+      "tolerance": 3.206059211632274e-08
+     }
+    ]
+   },
+   "P20": {
+    "title": "Markov attention",
+    "passed": 52,
+    "total": 52,
+    "checks": 10,
+    "edge_passed": 2,
+    "max_ms": 0.07612502668052912,
+    "worst_gradient": [
+     0,
+     null
+    ],
+    "worst_other": [
+     1.1480746969500567e-07,
+     {
+      "check": "left stationary vector",
+      "seed": 42,
+      "variant": "ordinary",
+      "measured": 4.440892098500626e-16,
+      "tolerance": 3.868121220943355e-09
+     }
+    ]
+   }
+  }
+ },
+ "machine": {
+  "python": "3.10.4",
+  "numpy": "2.2.6",
+  "cpu": "arm",
+  "steps": 300,
+  "heads": 2,
+  "width": 24,
+  "hidden": 32,
+  "classes": 5,
+  "eta": 0.015,
+  "c": 2,
+  "seconds": 1.3976839590468444
+ },
+ "controls": {
+  "first_step": [
+   -0.1,
+   -0.1,
+   -0.2
+  ],
+  "teacher_residuals": [
+   2.0,
+   0.0
+  ]
+ },
+ "tuning": {
+  "source": {
+   "trainable": 4021,
+   "max_train_seconds": 0.06890454201493412,
+   "train_accuracy": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "train_loss": {
+    "mean": 1.30145487308526e-05,
+    "per_seed": [
+     7.584211663222432e-06,
+     9.127099205210498e-06,
+     2.233233532412487e-05
+    ]
+   },
+   "val_accuracy": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "val_loss": {
+    "mean": 32.710481507953745,
+    "per_seed": [
+     33.64995602481986,
+     46.2935744204233,
+     18.187914078618086
+    ]
+   },
+   "test_accuracy": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "test_loss": {
+    "mean": 39.05074888063376,
+    "per_seed": [
+     38.63076803688566,
+     41.40730442142929,
+     37.11417418358633
+    ]
+   }
+  },
+  "dense": {
+   "trainable": 4021,
+   "max_train_seconds": 0.0677467500208877,
+   "train_accuracy": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "train_loss": {
+    "mean": 0.001358328187607535,
+    "per_seed": [
+     0.0017512224113839694,
+     0.0013810876186155716,
+     0.0009426745328230632
+    ]
+   },
+   "val_accuracy": {
+    "mean": 0.08333333333333333,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.25
+    ]
+   },
+   "val_loss": {
+    "mean": 11.561961476389238,
+    "per_seed": [
+     6.303685969863324,
+     17.203755399101638,
+     11.178443060202753
+    ]
+   },
+   "test_accuracy": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "test_loss": {
+    "mean": 16.791346251627118,
+    "per_seed": [
+     10.895072446393197,
+     21.384957893727538,
+     18.094008414760623
+    ]
+   }
+  },
+  "r1": {
+   "trainable": 144,
+   "max_train_seconds": 0.07947666698601097,
+   "train_accuracy": {
+    "mean": 0.7254901960784313,
+    "per_seed": [
+     0.8235294117647058,
+     0.47058823529411764,
+     0.8823529411764706
+    ]
+   },
+   "train_loss": {
+    "mean": 0.6667087940034285,
+    "per_seed": [
+     0.8002856360348052,
+     0.7832794633545728,
+     0.4165612826209073
+    ]
+   },
+   "val_accuracy": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "val_loss": {
+    "mean": 20.510365180601795,
+    "per_seed": [
+     18.543299753613855,
+     26.054326110460355,
+     16.93346967773118
+    ]
+   },
+   "test_accuracy": {
+    "mean": 0.08333333333333333,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.25
+    ]
+   },
+   "test_loss": {
+    "mean": 25.481656893921112,
+    "per_seed": [
+     39.96231613326341,
+     26.99060402982979,
+     9.492050518670137
+    ]
+   }
+  },
+  "r2": {
+   "trainable": 288,
+   "max_train_seconds": 0.07607579202158377,
+   "train_accuracy": {
+    "mean": 0.9803921568627452,
+    "per_seed": [
+     1.0,
+     0.9411764705882353,
+     1.0
+    ]
+   },
+   "train_loss": {
+    "mean": 0.11438948886015123,
+    "per_seed": [
+     0.1480336223873034,
+     0.13498047402731778,
+     0.060154370165832534
+    ]
+   },
+   "val_accuracy": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "val_loss": {
+    "mean": 22.567227336080737,
+    "per_seed": [
+     27.46149070028782,
+     21.44362829074381,
+     18.79656301721058
+    ]
+   },
+   "test_accuracy": {
+    "mean": 0.08333333333333333,
+    "per_seed": [
+     0.25,
+     0.0,
+     0.0
+    ]
+   },
+   "test_loss": {
+    "mean": 15.214781041592474,
+    "per_seed": [
+     15.856418645698833,
+     16.869846157284822,
+     12.918078321793764
+    ]
+   }
+  },
+  "r4": {
+   "trainable": 576,
+   "max_train_seconds": 0.0761085840058513,
+   "train_accuracy": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "train_loss": {
+    "mean": 0.012368370069621484,
+    "per_seed": [
+     0.01233702021902771,
+     0.01150956753103097,
+     0.013258522458805771
+    ]
+   },
+   "val_accuracy": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "val_loss": {
+    "mean": 31.111843190644425,
+    "per_seed": [
+     21.726776624215404,
+     35.86681536557067,
+     35.7419375821472
+    ]
+   },
+   "test_accuracy": {
+    "mean": 0.08333333333333333,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.25
+    ]
+   },
+   "test_loss": {
+    "mean": 28.281256212409712,
+    "per_seed": [
+     38.530414783439795,
+     33.5831220063144,
+     12.730231847474945
+    ]
+   }
+  },
+  "r8": {
+   "trainable": 1152,
+   "max_train_seconds": 0.08777974999975413,
+   "train_accuracy": {
+    "mean": 1.0,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "train_loss": {
+    "mean": 0.01522977161426197,
+    "per_seed": [
+     0.03131496989310655,
+     0.008692524672001224,
+     0.005681820277678137
+    ]
+   },
+   "val_accuracy": {
+    "mean": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "val_loss": {
+    "mean": 26.252687339341364,
+    "per_seed": [
+     17.715921788938402,
+     41.20064673876131,
+     19.841493490324382
+    ]
+   },
+   "test_accuracy": {
+    "mean": 0.08333333333333333,
+    "per_seed": [
+     0.0,
+     0.25,
+     0.0
+    ]
+   },
+   "test_loss": {
+    "mean": 25.44399674886966,
+    "per_seed": [
+     35.01279652318855,
+     26.52444974682389,
+     14.794743976596548
+    ]
+   }
+  }
+ },
+ "energy": {
+  "1": {
+   "mean": 0.7689723688722232,
+   "min": 0.46888218739497645,
+   "max": 1.0
+  },
+  "2": {
+   "mean": 0.9108020042189956,
+   "min": 0.6997050109352464,
+   "max": 1.0
+  },
+  "4": {
+   "mean": 0.9876589488653869,
+   "min": 0.9623085988674677,
+   "max": 1.0
+  },
+  "8": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  }
+ },
+ "update_effective_rank": {
+  "mean": 3.1379357225858815,
+  "min": 1.0000000000000304,
+  "max": 5.8032276376340315,
+  "numerical_ranks": [
+   1,
+   8
+  ]
+ },
+ "by_projection": {
+  "Q": {
+   "numerical_ranks": [
+    1
+   ],
+   "effective_rank": [
+    1.0000000000000304,
+    1.0000000000000548,
+    1.0000000000000853
+   ],
+   "second_over_first": 2.3636365687014645e-15,
+   "energy": {
+    "1": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "2": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "4": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "8": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "V": {
+   "numerical_ranks": [
+    8
+   ],
+   "effective_rank": [
+    4.814894407843989,
+    5.275871445171707,
+    5.8032276376340315
+   ],
+   "second_over_first": 0.859035443270544,
+   "energy": {
+    "1": [
+     0.46888218739497645,
+     0.5379447377444464,
+     0.5837593721051599
+    ],
+    "2": [
+     0.6997050109352464,
+     0.821604008437991,
+     0.9056935661065478
+    ],
+    "4": [
+     0.9623085988674677,
+     0.9753178977307737,
+     0.9844400308973098
+    ],
+    "8": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "attention": {
+  "source": {
+   "ranks": [
+    16
+   ],
+   "effective": [
+    4.1686629779269815,
+    4.382567435371716,
+    4.7254614684959115
+   ],
+   "qk": [
+    12
+   ],
+   "vo": [
+    12
+   ],
+   "approx": {
+    "1": {
+     "svd": [
+      0.393026856808258,
+      0.8784596968242623
+     ],
+     "nystrom": [
+      0.49226916749159355,
+      0.8109188847918984,
+      1.247967001013708
+     ],
+     "worst_seed_head": [
+      7,
+      0
+     ]
+    },
+    "2": {
+     "svd": [
+      0.15928336965747786,
+      0.35717598599624845
+     ],
+     "nystrom": [
+      0.6277856782184996,
+      1.1192577348512487,
+      6.837842245312613
+     ],
+     "worst_seed_head": [
+      19,
+      0
+     ]
+    },
+    "4": {
+     "svd": [
+      0.07692676190010203,
+      0.11030392457411796
+     ],
+     "nystrom": [
+      0.23417635495762917,
+      1.188344669194368,
+      2.7378492855713783
+     ],
+     "worst_seed_head": [
+      7,
+      1
+     ]
+    },
+    "8": {
+     "svd": [
+      0.02542153897244228,
+      0.0341847468501625
+     ],
+     "nystrom": [
+      0.2269473236625879,
+      0.5143956418825277,
+      4.479693869062746
+     ],
+     "worst_seed_head": [
+      31,
+      1
+     ]
+    }
+   }
+  },
+  "dense": {
+   "ranks": [
+    16
+   ],
+   "effective": [
+    4.20101269772732,
+    4.516135952931357,
+    5.09059874131419
+   ],
+   "qk": [
+    12
+   ],
+   "vo": [
+    12
+   ],
+   "approx": {
+    "1": {
+     "svd": [
+      0.40757857544398873,
+      0.8578360928441657
+     ],
+     "nystrom": [
+      0.640858333920771,
+      0.6797264471448394,
+      2.2195963528375877
+     ],
+     "worst_seed_head": [
+      31,
+      1
+     ]
+    },
+    "2": {
+     "svd": [
+      0.1609329941029404,
+      0.36474521988463987
+     ],
+     "nystrom": [
+      0.4351777826264536,
+      0.8727407779425449,
+      4.173084858818102
+     ],
+     "worst_seed_head": [
+      31,
+      0
+     ]
+    },
+    "4": {
+     "svd": [
+      0.07771363727273828,
+      0.13625551924529844
+     ],
+     "nystrom": [
+      0.23453122423298392,
+      2.425708872073617,
+      163.61579734963647
+     ],
+     "worst_seed_head": [
+      7,
+      1
+     ]
+    },
+    "8": {
+     "svd": [
+      0.0253535371429471,
+      0.03280485595415458
+     ],
+     "nystrom": [
+      0.3113494655463165,
+      0.6116925102025267,
+      4.4820295247783974
+     ],
+     "worst_seed_head": [
+      31,
+      1
+     ]
+    }
+   }
+  },
+  "r1": {
+   "ranks": [
+    16
+   ],
+   "effective": [
+    4.580332435903504,
+    5.072405235533207,
+    5.548139323909228
+   ],
+   "qk": [
+    12
+   ],
+   "vo": [
+    12
+   ],
+   "approx": {
+    "1": {
+     "svd": [
+      0.5236222811338683,
+      1.4791990848712884
+     ],
+     "nystrom": [
+      0.733810120035573,
+      1.1042140458916188,
+      8.444393006831511
+     ],
+     "worst_seed_head": [
+      19,
+      0
+     ]
+    },
+    "2": {
+     "svd": [
+      0.2440536773997588,
+      0.615899703980734
+     ],
+     "nystrom": [
+      0.4219894440128052,
+      4.685358970750487,
+      73.98262681842851
+     ],
+     "worst_seed_head": [
+      31,
+      0
+     ]
+    },
+    "4": {
+     "svd": [
+      0.10605320665906615,
+      0.1813119421255473
+     ],
+     "nystrom": [
+      0.3266781956158466,
+      2.9717957960351296,
+      457.5950501875441
+     ],
+     "worst_seed_head": [
+      19,
+      0
+     ]
+    },
+    "8": {
+     "svd": [
+      0.028924599758424263,
+      0.04281515442654496
+     ],
+     "nystrom": [
+      0.311967351828328,
+      0.9022175772464257,
+      170.3195031774228
+     ],
+     "worst_seed_head": [
+      19,
+      0
+     ]
+    }
+   }
+  },
+  "r2": {
+   "ranks": [
+    16
+   ],
+   "effective": [
+    4.055515119129593,
+    4.771709187374935,
+    5.238297896692452
+   ],
+   "qk": [
+    12
+   ],
+   "vo": [
+    12
+   ],
+   "approx": {
+    "1": {
+     "svd": [
+      0.4148692965358921,
+      1.3382759886791227
+     ],
+     "nystrom": [
+      0.6332565808385633,
+      0.7553336600464613,
+      2.0613336134189155
+     ],
+     "worst_seed_head": [
+      31,
+      0
+     ]
+    },
+    "2": {
+     "svd": [
+      0.188450148858389,
+      0.570294749325283
+     ],
+     "nystrom": [
+      0.5584483147251205,
+      1.567447462072108,
+      353.2494660605914
+     ],
+     "worst_seed_head": [
+      31,
+      0
+     ]
+    },
+    "4": {
+     "svd": [
+      0.08912084940276305,
+      0.14247126208335967
+     ],
+     "nystrom": [
+      0.25849628268164,
+      0.8788586517094814,
+      1.5328883498339294
+     ],
+     "worst_seed_head": [
+      7,
+      1
+     ]
+    },
+    "8": {
+     "svd": [
+      0.02626532645372055,
+      0.0369333903654353
+     ],
+     "nystrom": [
+      0.2561571093173302,
+      0.7479141896234344,
+      1.569186712180787
+     ],
+     "worst_seed_head": [
+      7,
+      0
+     ]
+    }
+   }
+  },
+  "r4": {
+   "ranks": [
+    16
+   ],
+   "effective": [
+    4.66740120058021,
+    5.0375147592703575,
+    5.377351148237903
+   ],
+   "qk": [
+    12
+   ],
+   "vo": [
+    12
+   ],
+   "approx": {
+    "1": {
+     "svd": [
+      0.368781798857481,
+      1.0084208671053114
+     ],
+     "nystrom": [
+      0.656469386541567,
+      1.2302852425725925,
+      7.721212907366635
+     ],
+     "worst_seed_head": [
+      31,
+      1
+     ]
+    },
+    "2": {
+     "svd": [
+      0.21507183961806461,
+      0.4815776938805673
+     ],
+     "nystrom": [
+      0.5752664242064834,
+      1.9337570383208065,
+      4.291162796734626
+     ],
+     "worst_seed_head": [
+      31,
+      0
+     ]
+    },
+    "4": {
+     "svd": [
+      0.10591721286045755,
+      0.17134391514673208
+     ],
+     "nystrom": [
+      0.2605569562225423,
+      1.199516774660869,
+      6.7198142131325325
+     ],
+     "worst_seed_head": [
+      7,
+      0
+     ]
+    },
+    "8": {
+     "svd": [
+      0.03193165077967566,
+      0.044621057755716106
+     ],
+     "nystrom": [
+      0.25790068856254766,
+      1.083005655371794,
+      2.7507178902801654
+     ],
+     "worst_seed_head": [
+      19,
+      1
+     ]
+    }
+   }
+  },
+  "r8": {
+   "ranks": [
+    16
+   ],
+   "effective": [
+    4.322056280265999,
+    5.12339799610826,
+    5.625079454736854
+   ],
+   "qk": [
+    12
+   ],
+   "vo": [
+    12
+   ],
+   "approx": {
+    "1": {
+     "svd": [
+      0.5223958139882703,
+      1.6583502542256567
+     ],
+     "nystrom": [
+      0.8595184027668629,
+      0.941841714781884,
+      2.199307733369826
+     ],
+     "worst_seed_head": [
+      31,
+      0
+     ]
+    },
+    "2": {
+     "svd": [
+      0.2652390353059333,
+      0.6568474247314956
+     ],
+     "nystrom": [
+      0.5821832582927638,
+      1.9396461130932674,
+      44.41812813548792
+     ],
+     "worst_seed_head": [
+      31,
+      0
+     ]
+    },
+    "4": {
+     "svd": [
+      0.11215916044951388,
+      0.16562244917932062
+     ],
+     "nystrom": [
+      0.2611854757582667,
+      1.7290392706096689,
+      4.178416354473495
+     ],
+     "worst_seed_head": [
+      7,
+      0
+     ]
+    },
+    "8": {
+     "svd": [
+      0.033641670037023876,
+      0.04522206349658383
+     ],
+     "nystrom": [
+      0.29714325965963867,
+      0.57010828563461,
+      5.839636452277249
+     ],
+     "worst_seed_head": [
+      31,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "seed7_source_head0": [
+  {
+   "rank_budget": 1,
+   "svd_error": 0.5615507509765643,
+   "nystrom_error": 1.247967001013708
+  },
+  {
+   "rank_budget": 2,
+   "svd_error": 0.17858220342371284,
+   "nystrom_error": 1.0263912061056868
+  },
+  {
+   "rank_budget": 4,
+   "svd_error": 0.08452070492030646,
+   "nystrom_error": 1.5203683476339158
+  },
+  {
+   "rank_budget": 8,
+   "svd_error": 0.03398602728044579,
+   "nystrom_error": 0.4724793778454762
+  }
+ ]
+}

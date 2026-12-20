@@ -1,0 +1,262 @@
+{
+ "5.58\\times10^{-7}": {
+  "source_value": 5.577177278575601e-07,
+  "in_text": true
+ },
+ "0.4 seconds": {
+  "source_value": 0.43359375,
+  "in_text": true
+ },
+ "11 milliseconds": {
+  "source_value": 10.874375002458692,
+  "in_text": true
+ },
+ "53.8\\%": {
+  "source_value": 0.5379447377444464,
+  "in_text": true
+ },
+ "82.2\\%": {
+  "source_value": 0.821604008437991,
+  "in_text": true
+ },
+ "97.5\\%": {
+  "source_value": 0.9753178977307737,
+  "in_text": true
+ },
+ "72.5\\%": {
+  "source_value": 0.7254901960784313,
+  "in_text": true
+ },
+ "8.3\\%": {
+  "source_value": 0.08333333333333333,
+  "in_text": true
+ },
+ "76.9\\%": {
+  "source_value": 0.7689723688722232,
+  "in_text": true
+ },
+ "between 4.2 and 4.7": {
+  "source_value": [
+   4.1686629779269815,
+   4.382567435371716,
+   4.7254614684959115
+  ],
+  "in_text": true
+ },
+ "457.6": {
+  "source_value": 457.5950501875441,
+  "in_text": true
+ },
+ "is 0.17": {
+  "source_value": 0.17208153735641085,
+  "in_text": true
+ },
+ "5.5\\times10^{-6}": {
+  "source_value": 5.4594098679359884e-06,
+  "in_text": true
+ },
+ "5.6\\times10^{-5}": {
+  "source_value": 5.602151990824478e-05,
+  "in_text": true
+ },
+ "2.6\\times10^{12}": {
+  "source_value": 2590020782656.011,
+  "in_text": true
+ },
+ "D=28.6": {
+  "source_value": 28.582751372901797,
+  "in_text": true
+ },
+ "1.5\\times10^{-12}": {
+  "source_value": 1.5442897627127417e-12,
+  "in_text": true
+ },
+ "2.2\\times10^{-8}": {
+  "source_value": 2.1912425907013522e-08,
+  "in_text": true
+ },
+ "5.6\\times10^{-7}": {
+  "source_value": 5.577177278575601e-07,
+  "in_text": true
+ },
+ "2.4\\times10^{-6}": {
+  "source_value": 2.384854559118881e-06,
+  "in_text": true
+ },
+ "1.6\\times10^{-5}": {
+  "source_value": 1.571900437173714e-05,
+  "in_text": true
+ },
+ "against_first_run": {
+  "cpu": "arm",
+  "same_accuracies": true,
+  "passed": [
+   1040,
+   1040
+  ]
+ },
+ "proposition3": [
+  {
+   "seed": 7,
+   "matrix": "0Q",
+   "nonzero_rows": [
+    5,
+    8
+   ],
+   "max_difference_rows_5_8": 7.771561172376096e-16,
+   "numerical_rank": 1
+  },
+  {
+   "seed": 7,
+   "matrix": "1Q",
+   "nonzero_rows": [
+    5,
+    8
+   ],
+   "max_difference_rows_5_8": 6.106226635438361e-16,
+   "numerical_rank": 1
+  },
+  {
+   "seed": 7,
+   "matrix": "0V",
+   "nonzero_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "max_difference_rows_5_8": 4.718447854656915e-16,
+   "numerical_rank": 8
+  },
+  {
+   "seed": 7,
+   "matrix": "1V",
+   "nonzero_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "max_difference_rows_5_8": 2.914335439641036e-16,
+   "numerical_rank": 8
+  },
+  {
+   "seed": 19,
+   "matrix": "0Q",
+   "nonzero_rows": [
+    5,
+    8
+   ],
+   "max_difference_rows_5_8": 6.38378239159465e-16,
+   "numerical_rank": 1
+  },
+  {
+   "seed": 19,
+   "matrix": "1Q",
+   "nonzero_rows": [
+    5,
+    8
+   ],
+   "max_difference_rows_5_8": 1.0547118733938987e-15,
+   "numerical_rank": 1
+  },
+  {
+   "seed": 19,
+   "matrix": "0V",
+   "nonzero_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "max_difference_rows_5_8": 3.365363543395006e-16,
+   "numerical_rank": 8
+  },
+  {
+   "seed": 19,
+   "matrix": "1V",
+   "nonzero_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "max_difference_rows_5_8": 3.3306690738754696e-16,
+   "numerical_rank": 8
+  },
+  {
+   "seed": 31,
+   "matrix": "0Q",
+   "nonzero_rows": [
+    5,
+    8
+   ],
+   "max_difference_rows_5_8": 1.1102230246251565e-15,
+   "numerical_rank": 1
+  },
+  {
+   "seed": 31,
+   "matrix": "1Q",
+   "nonzero_rows": [
+    5,
+    8
+   ],
+   "max_difference_rows_5_8": 1.7763568394002505e-15,
+   "numerical_rank": 1
+  },
+  {
+   "seed": 31,
+   "matrix": "0V",
+   "nonzero_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "max_difference_rows_5_8": 2.636779683484747e-16,
+   "numerical_rank": 8
+  },
+  {
+   "seed": 31,
+   "matrix": "1V",
+   "nonzero_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "max_difference_rows_5_8": 5.828670879282072e-16,
+   "numerical_rank": 8
+  }
+ ]
+}

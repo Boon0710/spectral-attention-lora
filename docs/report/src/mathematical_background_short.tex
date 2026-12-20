@@ -1,0 +1,149 @@
+% PROPOSED shortened Section 2, for the author of Section 2 to accept or reject.
+% The original is src/mathematical_background.tex (unchanged from Overleaf, 2026-12-18).
+% Kept in the author's words wherever possible. Changes:
+%   - cut: softmax written out, variance of the logits, parameter counts, FLOP estimates
+%     (P13 counts them), generic matrix rules, descent lemma, Taylor derivation;
+%   - Proposition 1 states the bound its proof gives: rank(S) <= min(rank X, d_k);
+%   - citations added.
+\section{Mathematical Background}
+
+\subsection{The model}
+
+Let \(X\in\mathbb R^{T\times d}\) represent an input sequence of \(T\) tokens with feature dimension \(d\).
+One attention head \cite{vaswani2017attention} with weights \(W_Q,W_K\in\mathbb R^{d\times d_k}\) and
+\(W_V\in\mathbb R^{d\times d_v}\) computes
+\[
+Q=XW_Q,\quad K=XW_K,\quad V=XW_V,\qquad
+S=\frac{QK^\top }{\sqrt{d_k}},\quad
+P=\operatorname{softmax}_{\mathrm{row}}(S),\quad
+C=PV.
+\]
+With \(H\) heads, partitioning the output projection \(W_O\) into row blocks gives the output
+\[
+Y=\sum_{h=1}^{H}P_hXW_{V,h}W_{O,h},
+\]
+so \(W_{V,h}W_{O,h}\) is the value-output transformation of head \(h\). Residual connections and a two-layer perceptron (MLP) complete the model:
+\[
+U=X+Y,\qquad F=\tanh(UW_1+\mathbf 1b_1^\top ),\qquad R=U+FW_2+\mathbf 1b_2^\top .
+\]
+A linear classifier maps the last row of \(R\), the representation of the QUERY token, to the class logits.
+
+\subsection{Rank properties of attention}
+
+The query-key interaction is the bilinear form \(M_Q=W_QW_K^\top \), with \(S=XM_QX^\top /\sqrt{d_k}\).
+
+\textbf{Proposition 1.} \(\operatorname{rank}(M_Q)\leq d_k\) and
+\(\operatorname{rank}(S)\leq\min\{\operatorname{rank}(X),d_k\}\).
+
+\textbf{Proof.} We use \(\operatorname{rank}(AB)\leq\min\{\operatorname{rank}(A),\operatorname{rank}(B)\}\).
+Since \(W_Q\) and \(W_K\) each have \(d_k\) columns, \(\operatorname{rank}(M_Q)\leq d_k\). Applying the
+inequality again to \(XM_QX^\top \) gives the bound on \(S\). \(\square\)
+
+\textbf{Proposition 2.} Row-wise softmax can transform a low-rank logits matrix into a full-rank attention
+matrix.
+
+\textbf{Proof by example.} Consider
+\[
+S=\begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad
+P=\begin{pmatrix}\frac12&\frac12\\ \frac1{1+e}&\frac{e}{1+e}\end{pmatrix},\qquad
+\det(P)=\frac{e-1}{2(1+e)}>0.
+\]
+Here \(\operatorname{rank}(S)=1\) but \(\operatorname{rank}(P)=2\). \(\square\)
+
+The constraint remains visible in the log-odds, \(\log(P_{ij}/P_{iT})=S_{ij}-S_{iT}\). Subtracting a
+reference column is a linear transformation of \(S\), so the log-odds matrix has rank at most \(d_k\). The
+limit that a small head width puts on attention is known as the low-rank bottleneck
+\cite{bhojanapalli2020lowrank}. Furthermore, \(P\) has
+positive entries and satisfies \(P\mathbf 1=\mathbf 1\). It is row-stochastic, which connects attention to
+Markov chains.
+
+\subsection{Spectral analysis and low-rank approximation}
+
+The singular value decomposition (SVD) of \(M\in\mathbb R^{m\times n}\) is
+\(M=\sum_{i=1}^{p}\sigma_iu_iv_i^\top \) with \(p=\min(m,n)\) and \(\sigma_1\geq\cdots\geq\sigma_p\geq0\).
+Keeping the first \(k\) terms gives the truncated approximation \(M_k\).
+
+\textbf{Eckart--Young theorem} \cite{eckart1936approximation,nguyen2026linear}\textbf{.}
+\[
+\min_{\operatorname{rank}(N)\leq k}\|M-N\|_F=\|M-M_k\|_F=\sqrt{\sum_{i>k}\sigma_i^2}.
+\]
+
+\textbf{Proof sketch.} Any \(N\) of rank at most \(k\) has a null space of dimension at least \(n-k\). Let
+\(Z\) contain \(n-k\) orthonormal vectors in this null space. Then
+\[
+\|M-N\|_F^2\geq\|(M-N)Z\|_F^2=\operatorname{tr}(Z^\top M^\top MZ).
+\]
+By the variational characterization of eigenvalues, this is at least the sum of the \(n-k\) smallest
+eigenvalues of \(M^\top M\), which is the sum of the discarded \(\sigma_i^2\). The truncated SVD attains this
+bound because its singular components are orthogonal. \(\square\)
+
+As an alternative approximation of \(P\), a Nystr\"om-style method \cite{williams2000nystrom} selects \(k\)
+landmark indices \(I\) and forms \(\widetilde P=P_{:,I}(P_{I,I})^+P_{I,:}\), where \(+\) denotes the
+Moore--Penrose pseudoinverse. Its rank is at most \(k\), so the theorem gives
+\(\|P-P_k\|_F\leq\|P-\widetilde P\|_F\).
+
+Two measures summarize a spectrum. The \emph{effective rank} of a nonzero matrix is
+\[
+r_{\mathrm{eff}}(M)=\exp\Big(-\sum_{i:p_i>0}p_i\log p_i\Big),\qquad p_i=\frac{\sigma_i}{\sum_j\sigma_j},
+\qquad 1\leq r_{\mathrm{eff}}(M)\leq\operatorname{rank}(M).
+\]
+The \emph{energy} of a nonzero fine-tuning update \(\Delta W_{\mathrm{full}}=W_{\mathrm{full}}-W_0\)
+captured at rank \(r\) is
+\[
+E(r)=\frac{\sum_{i\leq r}\sigma_i^2}{\sum_i\sigma_i^2},\qquad
+\frac{\|\Delta W_{\mathrm{full}}-\Delta W_r\|_F}{\|\Delta W_{\mathrm{full}}\|_F}=\sqrt{1-E(r)},
+\]
+where \(\Delta W_r\) is the optimal rank-\(r\) approximation. High energy at a small rank supports the
+hypothesis that low-rank adaptation may be sufficient, although accurate matrix approximation does not
+guarantee equivalent predictive performance.
+
+\subsection{Low-rank adaptation (LoRA)}
+
+LoRA \cite{hu2021lora} freezes a pretrained matrix \(W_0\in\mathbb R^{d_{\mathrm{out}}\times d_{\mathrm{in}}}\)
+and trains only the factors of its update:
+\[
+W=W_0+cBA,\qquad c=\frac{\alpha}{r},\qquad
+B\in\mathbb R^{d_{\mathrm{out}}\times r},\quad A\in\mathbb R^{r\times d_{\mathrm{in}}}.
+\]
+Hence \(\operatorname{rank}(\Delta W)\leq r\), with \(r(d_{\mathrm{in}}+d_{\mathrm{out}})\) trainable
+parameters. Conversely, let \(\Delta W^*=U_k\Sigma_kV_k^\top \) be a target of rank \(k\leq r\). Choosing
+\(B=\frac1cU_k\Sigma_k\) and \(A=V_k^\top \), padded with zeros if \(r>k\), gives \(cBA=\Delta W^*\). LoRA can
+therefore represent any update of rank at most \(r\), although successful optimization is not guaranteed.
+By associativity, the merged and unmerged forms agree: \((W_0+cBA)x=W_0x+cB(Ax)\). In the row-token
+convention of the attention layer the update is transposed, \(W_Q=W_{Q,0}+cA_Q^\top B_Q^\top \), and likewise for
+\(W_V\).
+
+\paragraph{Gradients.} Let \(h=W_0x+cBu\) with \(u=Ax\), and let \(g=\partial L/\partial h\). The chain rule
+gives \(\nabla_BL=cgu^\top \) and \(\nabla_uL=cB^\top g\), so
+\[
+\nabla_BL=cg(Ax)^\top ,\qquad \nabla_AL=cB^\top gx^\top .
+\]
+
+\paragraph{The first step.} LoRA starts from \(B_0=0\) and a Gaussian \(A_0\). Then \(\Delta W_0=0\) and
+\(\nabla_AL=0\), while \(\nabla_BL\) is generally nonzero, so training can begin without changing the
+pretrained model. Let \(G=\nabla_WL\). One SGD step with learning rate \(\eta\) gives \(A_1=A_0\) and
+\(B_1=-\eta cGA_0^\top \), so
+\[
+\Delta W_1=cB_1A_1=-\eta c^2\,GA_0^\top A_0 .
+\]
+Keeping \(\alpha/r\) constant does not by itself preserve this update when \(r\) changes. It also depends on
+the Gram matrix \(A_0^\top A_0\).
+
+\subsection{Backpropagation and its verification}
+
+We use no automatic differentiation; every gradient is derived explicitly. For \(Y=AB\), the product rule gives \(G_A=G_YB^\top \) and \(G_B=A^\top G_Y\).
+One softmax row \(p\) has the Jacobian \(\operatorname{diag}(p)-pp^\top \), so \(g_s=p\odot\big(g_p-(p^\top g_p)\mathbf 1\big)\).
+For attention this yields
+\[
+G_P=G_CV^\top ,\quad G_V=P^\top G_C,\quad
+G_Q=\frac{G_SK}{\sqrt{d_k}},\quad G_K=\frac{G_S^\top Q}{\sqrt{d_k}},\qquad
+G_{W_Q}=X^\top G_Q,
+\]
+and similarly for \(W_K\) and \(W_V\). Training minimizes the mean cross-entropy loss. For one example with
+one-hot target \(t\), its gradient with respect to the class logits is \(p-t\). Every analytical gradient is compared
+with the central difference
+\[
+(g_{\mathrm{num}})_i=\frac{L(\theta+he_i)-L(\theta-he_i)}{2h},\qquad
+\mathrm{RelErr}=\frac{\|g-g_{\mathrm{num}}\|_2}{\|g\|_2+\|g_{\mathrm{num}}\|_2}<10^{-6},
+\]
+in \texttt{float64}. The truncation error is \(O(h^2)\). Gradients close to zero use an absolute test instead.

@@ -1,0 +1,159 @@
+% Section 4. Numbers: evidence/report_numbers.json and evidence/discovery_probes.json.
+\section{Results}
+
+\subsection{Pass rates and difficulty spread}
+
+We ran the problem set in two modes. In \emph{candidate} mode the submitted answers come from our
+attention, LoRA and spectral code. In \emph{reference} mode they come from the separate reference
+formulas, which confirms that the reference answers satisfy every invariant. Both modes pass \textbf{1,040 of 1,040} instances,
+including all 40 adversarial ones. The whole candidate run takes 0.4 seconds, and the slowest single
+check takes 11 milliseconds against the limit of 10 seconds.\footnote{Recorded with Python 3.10.4 and
+NumPy 2.2.6 on an Apple Silicon Mac. Our first full run, on an AMD64 machine, gave the same accuracies.}
+
+A pass rate of 100\% does not show which problems are hard. We therefore report the \emph{worst margin}
+of each problem in Table~\ref{tab:margins}. It is the largest value of (measured error)/(tolerance) over
+all 52 instances and all checks with a numerical tolerance. A value near 1 means a near failure.
+
+\begin{table}[!htb]
+\centering
+\caption{Pass rate, checks per instance (at most) and worst margin of each problem, candidate mode.}
+\label{tab:margins}
+\small
+\begin{tabular}{@{}lccc@{\hspace{2.2em}}lccc@{}}
+\toprule
+ & Passed & Checks & Worst margin & & Passed & Checks & Worst margin \\
+\midrule
+\tablerows{src/generated/margins.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The spread covers seven orders of magnitude. Algebraic identities such as P01, P07 and P18 hold almost
+to machine precision. The full-model gradient check P10 is by far the tightest, with a largest relative
+error of \(5.58\times10^{-7}\) against the limit \(10^{-6}\). Section~\ref{sec:log-margin} explains why.
+
+The unit tests also submit wrong answers on purpose: one altered answer for each of the 20 problems and
+nine targeted errors, such as a missing factor \(\alpha/r\), a softmax over the wrong axis, or a frozen
+weight changed by the smallest possible amount. The checkers reject all 29.
+
+\subsection{Two worked solutions}
+
+We show two of the twenty solutions in full. The file \inlinecode{docs/implementation_guide.md} in the code
+repository gives step-by-step solutions of all twenty problems, with the rule that justifies each step.
+
+\paragraph{P02: softmax raises the rank.}
+Take the nodes \(t=(1,2)\) and the scores \(S_{ij}=i\log t_j\) for \(i=0,1\).
+\begin{enumerate}
+\item \(S\) is the outer product of \((0,1)^\top\) and \((\log 1,\log 2)\), so \(\operatorname{rank}(S)=1\).
+\item By the laws of exponents, \(e^{S_{ij}}=t_j^{\,i}\). This is the Vandermonde matrix
+\(\begin{pmatrix}1&1\\1&2\end{pmatrix}\), with row sums 2 and 3.
+\item Dividing each row by its sum gives
+\(P=\begin{pmatrix}1/2&1/2\\1/3&2/3\end{pmatrix}\). Scaling a row scales the determinant, so
+\(\det P=\dfrac{2-1}{2\cdot 3}=\dfrac16\ne0\) and \(\operatorname{rank}(P)=2\).
+\item Check with the log-odds identity: \(\log(P_{11}/P_{12})=\log\frac{1/3}{2/3}=-\log2=S_{11}-S_{12}\),
+where the second row has index \(i=1\).
+\end{enumerate}
+
+\paragraph{P19: LoRA reproduces a low-rank update exactly.}
+Let the target update be \(\Delta W^*=\operatorname{diag}(4,2,0)\) and \(c=\alpha/r=2\).
+\begin{enumerate}
+\item The matrix is diagonal with nonnegative decreasing entries, so its singular values are \(4,2,0\)
+and its singular vectors are the unit vectors \(e_1,e_2,e_3\). Its rank is 2.
+\item The energy is \(E(1)=\dfrac{4^2}{4^2+2^2}=0.8\) and \(E(2)=1\).
+\item For \(r=2\), take \(A\) with rows \(e_1^\top,e_2^\top\) and \(B=\frac1c[\,4e_1,\,2e_2\,]=[\,2e_1,\,e_2\,]\).
+Then \(cBA=2(2e_1e_1^\top+e_2e_2^\top)=\operatorname{diag}(4,2,0)\), and the error is 0.
+\item For \(r=1\), the Eckart--Young theorem says that no update of rank 1 has an error below the
+discarded singular value, which is 2. Keeping only \(e_1\) attains it. This matches
+\(\sqrt{1-E(1)}\,\lVert\Delta W^*\rVert_F=\sqrt{0.2}\,\sqrt{20}=2\).
+\end{enumerate}
+
+\subsection{How many ranks does the adapter need?}
+\label{sec:rank-sweep}
+
+\paragraph{Setup.} The model has width \(d=24\), two heads with \(d_k=d_v=12\), and 32 hidden units. The source
+model learns \((a+b)\bmod 5\). Each tuning run starts from the same source
+weights and learns \((a+2b)\bmod 5\). Dense tuning updates all 4,021 parameters. LoRA updates only the
+adapters on \(W_Q\) and \(W_V\), with \(c=2\) (that is, \(\alpha=2r\)) for every rank. All runs use 300 full-batch steps of Adam
+\cite{kingma2014adam} with learning rate 0.015, and the seeds 7, 19 and 31. There are only 25 pairs
+\((a,b)\): 17 for training, 4 for validation and 4 for testing. We therefore read this experiment as a
+study of \emph{training fit}. It cannot measure generalization, as explained below.
+
+\begin{table}[!htb]
+\centering
+\caption{Dense tuning and LoRA, mean over three seeds. Accuracies and energies in percent. \(E(r)\) is the
+energy of the \emph{dense} update captured at rank \(r\), averaged over two heads and three seeds.}
+\label{tab:sweep}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Trainable & Train & Validation & Test & \(E(r)\) of \(\Delta W_Q\) & \(E(r)\) of \(\Delta W_V\) \\
+\midrule
+\tablerows{src/generated/rank_sweep.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\caption{Energy of the dense update and accuracy of LoRA for each rank, mean over three seeds.}
+\label{fig:sweep}
+\begin{tikzpicture}
+\begin{axis}[width=0.68\textwidth, height=6.2cm, xtick={0,1,2,3}, xticklabels={1,2,4,8},
+  xlabel={Rank \(r\)}, ylabel={Percent}, ymin=0, ymax=108, ymajorgrids, grid style={gray!25},
+  legend style={at={(1.02,0.5)}, anchor=west, font=\footnotesize, draw=none}, legend cell align=left]
+\input{src/generated/rank_sweep_plot}
+\end{axis}
+\end{tikzpicture}
+\caption*{Source: own work.}
+\end{figure}
+
+\paragraph{Training fit follows the spectrum of \(\Delta W_V\).} Rank 4 is the smallest rank that reaches
+100\% training accuracy for all three seeds. At that rank the best approximation of the dense update
+\(\Delta W_V\) keeps 97.5\% of its energy. Rank 2 keeps 82.2\% and misses one training pair for one seed.
+Rank 1 keeps 53.8\% and fits only 72.5\% of the pairs. In Figure~\ref{fig:sweep} the training accuracy
+rises together with the energy of \(\Delta W_V\). This agrees with the idea behind LoRA \cite{hu2021lora}, but it is an observation on three seeds
+and not a proof, because dense tuning also changes weights that LoRA keeps frozen.
+
+\paragraph{The update of \(W_Q\) has rank one.} This is exact in our model, not an approximation. We prove
+it in Section~\ref{sec:log-rankone}. In the same way, \(\Delta W_V\) has rank at most 8, and its
+numerical rank is 8 in every run. Rank 8 can therefore represent the dense update of \(W_Q\) and \(W_V\)
+exactly. This is the edge case \(r\ge\operatorname{rank}(\Delta W^*)\) of the course
+guideline.\nocite{capstone2026}
+
+\paragraph{Rank 8 saves nothing here.} Each adapted matrix has size \(24\times12\), so it has 288 entries.
+An adapter has \(r(24+12)=36r\) entries, which is also 288 at \(r=8\). LoRA is smaller only for \(r<8\).
+At \(r=4\) it uses half of the parameters of the two dense matrices.
+
+\paragraph{No generalization.} The source model and dense tuning reach 0\% test accuracy, and every LoRA
+rank has a mean of 8.3\%. Random guessing would give 20\%. With four test pairs, one correct answer moves
+the accuracy of a run by 25 points, so the 8.3\% is a single correct answer in twelve. The model memorizes
+the 17 training pairs. These results say nothing about the best rank for unseen data. That would need a
+larger modulus and a larger test set.
+
+\subsection{The spectrum of attention}
+
+We also pass a random sequence of 16 tokens through each head. For the six heads of the source models
+(two heads, three seeds), \(W_QW_K^\top\) and \(W_VW_O\) have rank 12, which is the head width. The
+attention matrix \(P\) has full numerical rank 16, so softmax has raised the rank above \(d_k=12\), as
+Proposition~2 allows. Its effective rank is much lower, between 4.2 and 4.7. The matrix is full rank, but
+most of its spectrum is small.
+
+\begin{table}[!htb]
+\centering
+\caption{Frobenius error of two rank-\(k\) approximations of \(P\) (source model, seed 7, head 0), and the
+condition number of the landmark block \(P_{I,I}\).}
+\label{tab:landmark}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(k\) & SVD & Nystr\"om & \(\kappa(P_{I,I})\) \\
+\midrule
+\tablerows{src/generated/landmark.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:landmark} we compare the best rank-\(k\) approximation of \(P\) with the
+Nystr\"om method \cite{williams2000nystrom}. The landmarks are the first \(k\) tokens. The SVD error is always smaller, as
+the Eckart--Young theorem requires, and it falls at every step. The Nystr\"om error does not:
+it grows from 1.026 to 1.520 between \(k=2\) and \(k=4\).

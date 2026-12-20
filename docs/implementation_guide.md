@@ -71,7 +71,7 @@ In `spectral.rank`, numerical rank counts singular values above max(shape)·ε·
 
 ## Attention as a Markov matrix
 
-P1=1 because its rows normalize. The induced infinity norm is 1, which upper-bounds eigenvalue modulus. Hence the spectral radius equals 1. For positive P, Perron–Frobenius supplies a unique positive stationary distribution π with πP=π and all other eigenvalue moduli below 1. Uniform P has rank one and singular values [1,0,…]. For equal diagonal logits D and zero off-diagonals, P=(1−a)I/(1+(T−1)a)+a11ᵀ/(1+(T−1)a), where a=e⁻ᴰ. The constant direction has singular value 1 and each orthogonal direction has singular value (1−a)/(1+(T−1)a). With large D this full-rank matrix has clustered singular values close to 1. The stationary-vector equation becomes ill-conditioned as the spectral gap closes. Symmetry and equal row totals of the unnormalized exponentials give the exact uniform stationary vector. This reasoning addresses fixed P; the model constructs a new P from each input.
+P1=1 because its rows normalize. The induced infinity norm is 1, which upper-bounds eigenvalue modulus. Hence the spectral radius equals 1. For positive P, Perron–Frobenius supplies a unique positive stationary distribution π with πP=π and all other eigenvalue moduli below 1. Uniform P has rank one and singular values [1,0,…]. For equal diagonal logits D and zero off-diagonals, P=(1−a)I/(1+(T−1)a)+a11ᵀ/(1+(T−1)a), where a=e⁻ᴰ. The constant direction has singular value 1 and each orthogonal direction has singular value (1−a)/(1+(T−1)a). With large D this full-rank matrix has clustered singular values close to 1. The stationary-vector equation becomes ill-conditioned as the spectral gap closes. `spectral.stationary` therefore uses Grassmann–Taksar–Heyman elimination, which only adds, multiplies and divides nonnegative numbers. Symmetry and equal row totals of the unnormalized exponentials show that the exact answer is uniform, which checks the result. This reasoning addresses fixed P; the model constructs a new P from each input.
 
 ## How grading works
 
@@ -198,7 +198,7 @@ P1=1 because its rows normalize. The induced infinity norm is 1, which upper-bou
 ### P20 · Markov attention
 
 1. By row softmax, P1=1. The induced infinity norm gives |λ|≤1, so the spectral radius is 1.
-2. Solve πP=π with Σπ=1 using the unique stationary vector from positivity. For symmetric P, column sums are one and uniform π is exact.
+2. Solve πP=π with Σπ=1 using the unique stationary vector from positivity. Compute it with Grassmann–Taksar–Heyman elimination, which removes one state at a time without subtractions. For symmetric P, column sums are one and uniform π is exact.
 3. Compute singular values by SVD and apply the numerical cutoff. For two symmetric diagonal-favoring rows (.99,.01) and (.01,.99), the orthogonal constant/difference vectors have singular values 1 and .98, hence rank two. Uniform rows instead give 1 and 0.
 
 

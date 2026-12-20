@@ -1,6 +1,6 @@
 # Individual defense preparation
 
-Prepare a two-minute walkthrough of your actual contribution using a source file, one equation and a measured verification result. Group members should supply their names and contributions from their own records.
+Prepare a two-minute walkthrough of your actual contribution using a source file, one equation and a measured verification result. The split of the problems is in Section 6 of the report.
 
 | Question | What to derive aloud |
 |---|---|
@@ -15,7 +15,7 @@ Prepare a two-minute walkthrough of your actual contribution using a source file
 | Why does the teacher prove exact representability? | Construct its factors from the nonzero singular directions and choose r at least the target rank. |
 | Why is singular energy separate from accuracy? | It measures one dense trajectory's weights. The LoRA objective varies factorized parameters with other weights frozen. Discuss the actual held-out numbers. |
 | Why is the SVD tail optimal? | Restrict the residual to a competitor's null space and apply the variational trace bound. |
-| Why did the Markov solve have a tiny residual but inaccurate π? | Eigenvalues near 1 leave small gaps in Pᵀ−I. Derive uniform π from equal column totals. |
+| Why did the Markov solve have a tiny residual but inaccurate π? | Eigenvalues near 1 leave small gaps in Pᵀ−I. Derive uniform π from equal column totals. Explain why elimination without subtractions avoids the loss. |
 | What evidence satisfies R8? | Show the command, 20 summary rows, 50 distinct ordinary inputs and two variants apiece, and nonzero exit on failure. |
 
 Hand calculation practice. Work the four examples S=[[0,0],[0,1]], B=0 with c=2, diag(4,2,0), and nearly identity P. Then locate their code paths and explain what would fail if an axis, transpose or scaling factor changed.

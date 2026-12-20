@@ -1,0 +1,215 @@
+\section{Problem-set design: problems, invariants, edge-case rationale, generator}
+
+We designed 20 mathematical problems to verify the main claims in our
+attention and LoRA project. Each problem takes a specific input and
+produces an answer we can check automatically, such as a matrix, a
+gradient, a rank, or an approximation error. For each answer, we also
+check \emph{invariants}, which are mathematical properties that a
+correct result should satisfy. For example, every row of an attention
+probability matrix must sum to one, and adding the same constant to
+every score in a row must leave its probabilities unchanged.
+
+We split the checks into three groups covering attention and model
+derivatives, LoRA updates, and spectral analysis. This structure lets
+us check individual calculations before testing them together in the
+full model. Each problem has a seeded generator and two adversarial
+variants. We chose those variants to test what happens when an
+assumption used in an ordinary case breaks down, such as when a matrix
+becomes singular or a gradient becomes zero.
+
+\subsection{Attention and model derivatives}
+
+\paragraph{P01 and P02 check how rank changes through attention.}
+In P01, we compute the score matrix in two ways. We first project the
+input to get \(Q=XW_Q\) and \(K=XW_K\), then form
+\(QK^\top/\sqrt{d_k}\). We also multiply the projection weights first
+and use \(X(W_QW_K^\top)X^\top/\sqrt{d_k}\). The two calculations must
+agree, and the rank of the result cannot exceed the head width \(d_k\).
+We test this with a one-channel head, which reduces the score matrix to
+an outer product, and with zero query weights, which make the scores
+identically zero.
+
+In P02, we construct rank-one scores using \(S_{ij}=i\log t_j\), where
+the \(t_j\) are positive numbers. Exponentiating the scores gives a
+Vandermonde matrix with entries \(t_j^i\). Distinct nodes give a nonzero
+determinant, and dividing each row by its sum preserves the rank. This
+produces a full-rank attention matrix from rank-one scores. We also
+check that the relative log-odds recover the score differences,
+\[
+    \log\!\left(\frac{P_{ij}}{P_{iT}}\right)
+    = S_{ij}-S_{iT}.
+\]
+Repeating a node makes two columns identical. Placing two nodes very
+close together leaves them distinct but creates a small singular
+direction, which tests the difference between exact rank and numerical
+rank.
+
+\paragraph{P03--P05 check the operations that turn scores into a context vector.}
+P03 checks that row-wise softmax produces nonnegative entries, gives
+unit row sums, and stays unchanged under row-wise shifts. We use
+extreme logits to expose overflow in a direct exponential calculation
+and equal logits to check that the probabilities are uniform.
+
+P04 verifies the softmax Jacobian and its use in the backward pass.
+We check that the Jacobian is positive semidefinite and maps the
+constant vector to zero. A saturated row makes the derivatives very
+small, while a row with one entry has a constant probability of one
+and therefore a zero derivative.
+
+P05 checks that \(PV\) is a weighted average of the value rows. Its
+coordinates must stay within the corresponding minimum and maximum
+values. Constant values and one-token inputs give cases where the
+correct context is determined exactly.
+
+\paragraph{P06--P10 check the remaining forward and backward calculations.}
+P06 compares the attention gradients with central differences. The
+one-channel case simplifies the score scaling, while zero input makes
+the weight gradients vanish even though the input gradient can still
+receive a contribution through the value path. P07 checks that
+reordering the heads and their matching output-weight blocks together
+preserves the projected output. We include a one-head case and a case
+with a zero head to test how the block sum handles missing
+contributions.
+
+P08 checks the residual MLP gradients, including the sum over rows
+required for each broadcast bias. We test a saturated tanh activation
+and set the second weight matrix to zero to isolate the residual
+derivative. P09 checks the cross-entropy loss and its gradient. Equal
+logits give the known loss \(\log q\) for \(q\) classes, while extreme
+logits test the stable implementation.
+
+Finally, P10 compares all parameter gradients and the input gradient
+of a small complete model with central differences. Its edge cases
+use a single token, where attention becomes independent of the query
+and key scores, and an adapter at \(B=0\), where the gradient of \(A\)
+must vanish.
+
+\subsection{LoRA updates and operation counts}
+
+\paragraph{P11 and P12 check initialization and gradients.}
+In P11, we set \(B=0\) and verify that the effective update is zero,
+the layer gives the same output as the base layer, and the gradient of
+\(A\) is zero. The gradient of \(B\) can still be nonzero. Setting the
+input to zero gives a case where that gradient vanishes too. We also
+include an oversized adapter rank to check the parameter count when
+the factors have more entries than the dense weight.
+
+P12 compares the gradients of \(A\), \(B\), and the input with central
+differences. One variant sets \(B=0\), and the other uses a scale
+\(c=\alpha/r\) different from one. This second case lets us verify
+that the checker rejects a gradient with the scale factor omitted.
+
+\paragraph{P13 checks merged and factorized LoRA evaluation.}
+In one path, we form the effective weight first and then apply it to
+the input. In the other, we apply the two factors in sequence and add
+the result to the base output. We check that the outputs agree within
+an absolute tolerance of \(10^{-12}\). We also count the scalar
+operations in both paths and calculate how many inputs are needed
+before reusing a merged weight becomes cheaper. The rank-one variant
+checks the addition count for a dot product of length one. The
+zero-\(B\) variant checks the counts for the stated execution path,
+which still performs the matrix products.
+
+\paragraph{P14 checks the first SGD update, and P15 checks frozen weights.}
+Starting with \(B=0\), the first SGD step leaves \(A\) unchanged. If
+\(G\) is the gradient with respect to the effective weight, the first
+weight update is
+\[
+    \Delta W_1=-\eta c^2 G A^\top A,
+    \qquad c=\frac{\alpha}{r},
+\]
+where \(\eta\) is the learning rate and \(r\) is the adapter rank.
+P14 uses two variants to show why \(c\) alone does not determine the
+update. Appending a zero row to \(A\) increases its row count but
+leaves \(A^\top A\) unchanged, so the update stays the same. Appending
+a nonzero row can change both the Gram matrix and the update.
+
+P15 uses a quadratic objective to check that an SGD step updates the
+trainable array and preserves the frozen array bit for bit. One
+variant starts at the minimizer, where the gradient is zero. The
+other checks that even a very small change to a frozen value is
+detected.
+
+\subsection{Spectral analysis and exact reconstruction}
+
+\paragraph{P16 and P17 check the quality of low-rank approximations.}
+In P16, we build a matrix with a known spectrum and verify that the
+rank-\(k\) truncated SVD leaves the Frobenius error predicted by the
+discarded singular values,
+\[
+    \lVert M-M_k\rVert_F
+    = \left(\sum_{i>k}\sigma_i^2\right)^{1/2}.
+\]
+We also check that multiplying all singular values by a positive
+constant leaves the effective rank unchanged. The zero matrix tests
+our effective-rank convention. Tied singular values can give several
+equally good approximations, so we check the rank budget and achieved
+error.
+
+In P17, we approximate an attention matrix using selected rows and
+columns as Nystr\"om landmarks. We compare its error with the
+smallest possible error for the same rank. A singular landmark block
+tests the pseudoinverse, while selecting all landmarks gives a case
+where the original matrix can be reconstructed.
+
+\paragraph{P18--P20 study spectra in three different settings.}
+P18 checks the product of one head's value weights and its block of
+the output projection. We verify that applying these two projections
+in sequence gives the same result as applying their product and that
+the product's rank is bounded by the value width. Dependent value
+columns and a zero output block test rank loss.
+
+P19 constructs a target update with known singular values and checks
+the energy captured at each rank. When the adapter rank covers all
+nonzero singular directions, we can construct factors that reproduce
+the target. With insufficient rank, the remaining error is given by
+the discarded singular values. A zero target tests our energy
+convention. This exact construction establishes which updates the
+adapter can represent. Our separate training experiment measures
+whether optimization finds an effective update.
+
+P20 checks the Markov-chain interpretation of attention. Since every
+row of \(P\) sums to one, \(P\mathbf{1}=\mathbf{1}\). The stationary
+distribution satisfies \(\pi P=\pi\). We check both identities, along
+with the spectral radius and numerical rank. Uniform attention has
+rank one. Nearly identity attention can have full rank because
+different rows favor different positions. In the nearly identity
+case, the eigenvalues also cluster near one, which makes the
+stationary distribution more sensitive to rounding.
+
+\subsection{Instance generation and automatic checking}
+
+We generate inputs with NumPy using a problem number, a random seed,
+and a variant name. Changing the seed changes the numerical values
+while keeping the same mathematical problem. Some exercises need more
+structure than a random matrix provides. For example, we generate
+orthogonal factors and prescribe the singular values for P16 and P19,
+so we know the target spectrum in advance. For P20, we create nearly
+identity attention by making each diagonal score much larger than the
+off-diagonal scores.
+
+The runner generates \textbf{50 ordinary instances and two
+adversarial variants per problem}, giving \textbf{1,040 cases} in
+total. It checks that the 52 inputs for each problem are distinct. We
+use the same checker for the ordinary and adversarial cases. For
+example, the Nystr\"om checker applies the same rank and error
+conditions when the landmark block is singular as it does in the
+ordinary case.
+
+We compute reference answers using closed-form formulas, known
+spectra, separate forward calculations, or central finite
+differences, depending on the problem. The checker first validates
+shapes and rejects nonfinite entries. It then compares the submitted
+values with the reference and evaluates each invariant. Gradient
+comparisons require relative error below \(10^{-6}\) in
+\texttt{float64}, with a separate absolute check for gradients close
+to zero. The checker reports pass or fail, the fraction of checks
+passed, and the result of every invariant. A problem passes when all
+its required checks pass.
+
+We also tested the checkers with deliberately incorrect answers. These
+include a LoRA gradient missing the scale factor, a changed frozen
+weight, and an incorrect singular-value tail. The runner saves
+individual results in JSON and summarizes them by problem in CSV. A
+failed check can therefore be reproduced from its problem number,
+seed, and variant.

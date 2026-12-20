@@ -1,0 +1,41 @@
+% Section 6. Split agreed by the team on 2026-12-20: five problems each, as in the presentation.
+\section{Individual contributions}
+
+The four members share the project equally. Each member is responsible for five of the twenty problems:
+the mathematics behind them, their invariants and edge cases, their part of the presentation, and their
+defense in the individual questioning.
+
+\medskip
+{\small
+\noindent\begin{tabularx}{\textwidth}{@{}llYr@{}}
+\toprule
+Member & Problems & Topic & Share \\
+\midrule
+Pham Minh Hieu & P01--P05 & Attention and softmax: rank of the logits, rank after softmax, stability, Jacobian, context & 25\% \\
+Trinh The Hao & P06--P10 & Backpropagation: gradients of attention, heads, MLP, loss and full model & 25\% \\
+Nguyen Dung & P11--P15 & LoRA: initialization, gradients, merging and FLOPs, first update, frozen weights & 25\% \\
+Doan Minh Trung & P16--P20 & Spectral analysis: Eckart--Young, Nystr\"om, value-output map, intrinsic rank, Markov chains & 25\% \\
+\bottomrule
+\end{tabularx}}
+
+\subsection*{Use of AI tools}
+
+The ideas and the direction of this project came from the team, and we used two AI coding assistants to carry
+them out. We chose the topic, set the requirements and the scope of the problem set and the experiments, and
+guided the tools with written instructions. We reviewed their output, decided what to keep, change or leave out,
+and checked the proof of Proposition~3. Each member studied their five problems in order to present and defend
+them.
+
+The tools did the following work under our guidance.
+\begin{itemize}
+\item \textbf{Codex (OpenAI)} generated the code, the problem set with its checkers, and the documentation in
+the repository, following the course guideline and our specifications in the repository folder
+\inlinecode{project_requirement}. It was also used to write Sections~1 to~3.
+\item \textbf{Claude Code (Anthropic)} reviewed the repository, replaced the solver of P20, enlarged the
+matrices of P14, added two unit tests, updated the documentation and reran all checks and experiments. It drafted
+Sections~4 and~5, including Proposition~3 and its proof, the table in Section~3.5 and this section. It also
+shortened Section~2, checked the bibliography records, and wrote the scripts that recompute the reported
+numbers from the saved results.
+\end{itemize}
+The reported numbers come from saved runs of the code, not from the text output of an AI tool. The team takes
+responsibility for the whole content.

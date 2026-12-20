@@ -1,0 +1,104 @@
+% Section 5. Sources: docs/discovery_log.md in the repository for 5.1--5.3 and 5.5, and
+% evidence/discovery_probes.json for the reruns. 5.4 is new.
+\section{Discovery log}
+
+Each entry states what we expected, what happened and what we learned.
+
+\subsection{A fixed \texorpdfstring{\(\alpha/r\)}{alpha/r} does not fix the first update}
+
+\textbf{Expected.} The guideline states that changing \(r\) at fixed \(\alpha/r\) leaves the magnitude of
+the first update unchanged. \textbf{Found.} One SGD step from \(B=0\) gives
+\(\Delta W_1=-\eta c^2GA_0^\top A_0\), so the update also depends on the Gram matrix \(A_0^\top A_0\).
+With \(G=1\), \(\eta=0.1\), \(c=1\), the matrix \(A_0=(1)\) gives \(-0.1\). Adding a zero row keeps \(-0.1\),
+but adding a row \((1)\) gives \(-0.2\), although \(c\) is the same.
+\textbf{Learned.} If the entries of \(A_0\) are independent with mean 0 and variance \(\sigma^2\), then
+\(\mathbb E[A_0^\top A_0]=r\sigma^2I\). The expected update is therefore independent of \(r\) if \(\sigma^2\)
+is proportional to \(1/r\), but it grows with \(r\) if \(\sigma^2\) is fixed. Our code uses the fixed value
+\(\sigma^2=1/d_{\mathrm{in}}\). \textbf{Open question for the lecturer:} which initialization
+does the guideline assume?
+
+\subsection{A tiny residual with a wrong answer}
+
+\textbf{Expected.} Solving \(\pi P=\pi\), \(\sum_i\pi_i=1\) with a linear solver is enough for P20.
+\textbf{Found.} The first full run passed 1,039 of 1,040 instances. For the nearly identity matrix the
+computed \(\pi\) was wrong by \(5.6\times10^{-5}\), while its residual \(\lVert\pi P-\pi\rVert_\infty\) was
+below \(10^{-16}\). \textbf{Learned.} The condition number of the system is \(2.6\times10^{12}\). The error
+can be as large as the condition number times the rounding error, about
+\(2.6\times10^{12}\times2.2\times10^{-16}\approx6\times10^{-4}\), so the loss is expected. A small residual
+proves little when the problem is ill-conditioned. Our first fix only recognized this symmetric
+case, where \(\pi\) is exactly uniform. The final code uses the elimination method of Grassmann, Taksar and
+Heyman \cite{grassmann1985regenerative}, which needs no subtractions and works for every instance. It returns
+the exact uniform vector on this matrix.
+
+\subsection{The tightest gradient check}
+\label{sec:log-margin}
+
+\textbf{Expected.} A smaller step \(h\) makes the central difference more accurate. \textbf{Found.} The worst
+case of P10 (seed 39, factor \(A\) of \(W_Q\)) has relative error \(2.2\times10^{-8}\) for \(h=10^{-4}\),
+\(5.6\times10^{-7}\) for \(h=10^{-5}\), which is our setting, and \(2.4\times10^{-6}\) for \(h=10^{-6}\),
+which would fail. \textbf{Learned.} The truncation error is \(O(h^2)\), but the subtraction
+\(L(\theta+h)-L(\theta-h)\) loses digits and adds an error of order \(\varepsilon/h\). This gradient has
+norm only \(1.6\times10^{-5}\), so a small absolute error becomes a large relative one. The gradient is
+correct. The limit comes from the numerical test.
+
+\subsection{An average that hid a rank-one matrix}
+\label{sec:log-rankone}
+
+\textbf{Expected.} Our first table averaged the energy \(E(r)\) over \(\Delta W_Q\) and \(\Delta W_V\). The
+average at \(r=1\) is 76.9\%, which suggests that both updates are fairly close to rank one.
+\textbf{Found.} Separating the two matrices gives 100\% for \(\Delta W_Q\) and 53.8\% for \(\Delta W_V\).
+
+\textbf{Proposition 3.} \emph{In our model, the dense update \(\Delta W_Q\) has rank at most one, and
+\(\Delta W_V\) has rank at most 8.}
+
+\textbf{Proof.} The classifier reads only the last token, and the MLP acts on each token separately. The
+gradient \(G_C\) of the loss with respect to the context is therefore zero except in its last row. The
+softmax and the score gradient act row by row, so \(G_Q=G_SK/\sqrt{d_k}\) is also zero except in its last
+row \(g^\top\). One training pair then contributes \(X^\top G_Q=x_{\mathrm q}\,g^\top\), where
+\(x_{\mathrm q}\) is the feature vector of the QUERY token. This vector is the same for every pair, so the
+total gradient is \(x_{\mathrm q}\big(\sum g\big)^\top\). The vector \(x_{\mathrm q}\) has two entries equal
+to 1, and the rest are 0. Two rows of the gradient are thus equal and all others are zero. Adam treats each
+entry separately and starts from zero averages, so equal rows receive equal steps and zero rows stay
+unchanged. Every step, and hence the sum \(\Delta W_Q\), has the form \(x_{\mathrm q}w^\top\), of rank at
+most one.
+
+For \(W_V\) the gradient is a sum of terms \(X^\top G_V\), and all tokens contribute. Only 9 of the 24
+features are ever used, and the two features of the QUERY token always appear together. The gradient has at
+most 9 nonzero rows, two of them equal. The same argument about Adam gives
+\(\operatorname{rank}(\Delta W_V)\le8\). \(\square\)
+
+\textbf{Learned.} An adapter of rank 1 is enough for \(W_Q\) in this task, because the output depends on
+\(W_Q\) only through the single row \(x_{\mathrm q}^\top W_Q\). Only \(W_V\) can use a higher rank. An
+average over matrices can hide the structure we are looking for.
+
+\subsection{More landmarks, larger error}
+
+\textbf{Expected.} More landmarks give a better Nystr\"om approximation. \textbf{Found.} The error can grow
+with \(k\) (Table~\ref{tab:landmark}). The worst case over all tuned models is the rank-1 adapter with seed
+19, head 0, \(k=4\): the Nystr\"om error is 457.6, while the best rank-4 error is 0.17. \textbf{Learned.}
+The smallest singular value of the landmark block there is \(5.5\times10^{-6}\), and the pseudoinverse
+divides by it. Conditioning is not the whole story: in Table~\ref{tab:landmark} the blocks for \(k=4\) and
+\(k=8\) have nearly the same condition number, but very different errors. We always used the first \(k\)
+tokens and did not test other choices.
+
+\subsection{Connections to other fields}
+
+\textbf{Markov chains.} Attention is row-stochastic, \(P\mathbf 1=\mathbf 1\), so it is the transition matrix
+of a Markov chain on the tokens. Since \(\lVert P\rVert_\infty=1\), no eigenvalue exceeds 1 in modulus. All
+entries are positive, so the Perron--Frobenius theorem gives a unique stationary distribution \(\pi\) and a
+second eigenvalue with \(|\lambda_2|<1\). For the nearly identity case with diagonal logit \(D\) and
+\(a=e^{-D}\),
+\[
+P=\frac{1-a}{1+(T-1)a}\,I+\frac{a}{1+(T-1)a}\,\mathbf 1\mathbf 1^\top,
+\qquad
+1-\lambda_2=\frac{Ta}{1+(T-1)a}.
+\]
+In our instance \(T=4\) and \(D=28.6\), so the gap is \(1.5\times10^{-12}\). This tiny gap is the reason for
+the ill-conditioned system above: a chain that almost never moves says almost nothing about its long-run
+distribution.
+
+\textbf{Mechanics.} Proper orthogonal decomposition (POD) keeps the leading singular vectors of a matrix of
+flow or vibration snapshots. It minimizes the same discarded energy \(\sum_{i>r}\sigma_i^2\) that we use for
+\(\Delta W\). The limits are also the same: the theorem bounds the reconstruction error of one given matrix.
+It says nothing about new data. In our runs, rank 8 captures all the energy of the dense update, but the test
+accuracy stays below random guessing.

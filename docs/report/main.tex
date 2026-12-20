@@ -1,0 +1,65 @@
+%%% Template para anotações de aula
+%%% Feito por Willian, com base no template de  Mikhail Klassen
+%%% VGU: the lecturer's template, used for the Mathematics of Computing
+%%% capstone report (language option brazil -> english).
+
+\documentclass[12pt,a4paper, english]{article}
+
+%%%%%%% INFORMAÇÕES DO CABEÇALHO (header information)
+\newcommand{\workingDate}{\textsc{\selectlanguage{english}\today}}
+\newcommand{\userName}{Mathematics of Computing}
+\newcommand{\institution}{VGU}
+\newcommand{\documentKind}{Capstone Report}
+\usepackage{researchdiary_png}
+
+%%%%%%%%%% PACKAGES THE REPORT ADDS TO THE TEMPLATE %%%%%%%%%%
+\usepackage{xcolor}
+\usepackage{ifthen}
+\usepackage{tabularx,array}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\inlinecode}[1]{\texttt{\detokenize{#1}}}
+% \input inside a table body needs the primitive, or \bottomrule fails.
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1 }
+\makeatother
+% Text the group still has to write or confirm. Nothing may be left in the final PDF.
+\newcommand{\todo}[1]{\textcolor{red}{[To do: #1]}}
+
+% Section 2 exists in two versions. "short" is the proposed cut to the 2--3 pages
+% of the guideline; "full" is the text as it was on Overleaf on 2026-12-18.
+\newcommand{\backgroundversion}{short}
+
+\begin{document}
+
+\title{Spectral anatomy of attention \& LoRA}
+
+\input{coverpage}
+\setcounter{page}{1}
+\tableofcontents
+\clearpage
+
+% Section 1
+\input{src/motivation}
+
+% Section 2
+\ifthenelse{\equal{\backgroundversion}{full}}%
+  {\input{src/mathematical_background}}%
+  {\input{src/mathematical_background_short}}
+
+% Section 3
+\input{src/problem_set_design}
+\input{src/problem_table}
+
+% Section 4
+\input{src/results}
+
+% Section 5
+\input{src/discovery_log}
+
+% Section 6
+\input{src/contributions}
+
+\clearpage
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}

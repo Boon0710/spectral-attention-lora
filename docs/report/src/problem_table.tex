@@ -1,0 +1,42 @@
+% New: the 20-row table the review asked for. Content read from problemset/checkers.py and tasks.py.
+\subsection{Summary of the twenty problems}
+
+Table~\ref{tab:problems} lists, for each problem, the main invariants and the two adversarial
+variants. Every problem is also compared with a separately computed reference answer, which the
+table does not repeat.
+
+\begin{table}[!t]
+\centering
+\caption{The twenty problems, their invariants and their adversarial variants.}
+\label{tab:problems}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}l>{\hsize=.72\hsize}Y>{\hsize=1.24\hsize}Y>{\hsize=1.04\hsize}Y@{}}
+\toprule
+ & Problem & Invariants checked & Adversarial variants \\
+\midrule
+P01 & Bilinear and logit rank & \(S=XMX^\top/\sqrt{d_k}\); ranks \(\le d_k\) & one channel; zero query weights \\
+P02 & Rank after softmax & rank of \(S\) \(\le 1\); unit row sums; log-odds identity & repeated nodes; nearly equal nodes \\
+P03 & Stable softmax & unit row sums; shift invariance; \(P\ge 0\) & logits near 1000; equal logits \\
+P04 & Softmax Jacobian & \(J\mathbf 1=0\); \(J\succeq 0\); adjoint identity & saturated row; single entry \\
+P05 & Attention context & coordinates within the bounds of \(V\); identical uniform rows & constant values; one token \\
+P06 & Attention gradients & central differences; gradients lie in the image of \(X^\top\) & one channel; zero input \\
+P07 & Multi-head order & joint permutation; triangle bound on the norm & one head; one zero head \\
+P08 & Residual MLP gradients & central differences; bias gradients are row sums & saturated tanh; \(W_2=0\) \\
+P09 & Cross-entropy & shift invariance; gradient rows sum to zero & equal logits; extreme logits \\
+P10 & Full-model gradients & central differences; classifier shift symmetry & one token; adapter at \(B=0\) \\
+\midrule
+P11 & LoRA initialization & \(\nabla_A L=0\); base output kept; rank \(\le r\) & zero input; oversized rank \\
+P12 & LoRA gradients & \(\langle\nabla_A L,A\rangle=\langle\nabla_B L,B\rangle\); input adjoint & \(B=0\); scale \(c\ne1\) \\
+P13 & Merging and FLOPs & outputs agree to \(10^{-12}\); break-even count & rank one; \(B=0\) \\
+P14 & First SGD step & an extra row \(u^\top\) of \(A\) adds \(-\eta c^2Guu^\top\); rank tail & same Gram matrix; different Gram matrix \\
+P15 & Frozen weights & bit pattern unchanged; loss does not increase & zero gradient; smallest possible drift \\
+\midrule
+P16 & Eckart--Young & error equals the discarded tail; rank \(\le k\); scale invariance & zero matrix; tied singular values \\
+P17 & Nystr\"om approximation & rank \(\le k\); error \(\ge\) SVD error & singular block; all landmarks \\
+P18 & Value-output map & rank \(\le d_v\); associativity & dependent columns; zero output block \\
+P19 & Intrinsic rank & energy is monotone; rank \(\le r\); residual equals the tail & zero target; rank too small \\
+P20 & Markov attention & \(P\mathbf 1=\mathbf 1\); \(\pi P=\pi\); \(\pi\ge0\); \(\rho(P)\le1\) & uniform; nearly identity \\
+\bottomrule
+\end{tabularx}
+\end{table}
