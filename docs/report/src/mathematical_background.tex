@@ -1,0 +1,503 @@
+\section{Mathematical Background}
+
+\subsection{Mathematical Formulation of the Model}
+
+Let \(X\in\mathbb R^{T\times d}\) represent an input sequence 
+of \(T\) tokens with feature dimension \(d\). Self-attention 
+constructs query, key and value representations through three 
+linear transformations:
+\[
+Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V,
+\]
+where
+\[
+W_Q,W_K\in\mathbb R^{d\times d_k},\qquad
+W_V\in\mathbb R^{d\times d_v}.
+\]
+
+The attention logits \(S\), attention probability matrix \(P\) 
+and context matrix \(C\) are defined as
+\[
+S=\frac{QK^T}{\sqrt{d_k}},\qquad
+P=\operatorname{softmax}_{\mathrm{row}}(S),\qquad
+C=PV.
+\]
+
+The dot products in \(QK^T\) measure token compatibility, while 
+softmax converts these scores into normalized attention weights:
+\[
+P_{ij}=
+\frac{\exp(S_{ij})}{\sum_{\ell=1}^{T}\exp(S_{i\ell})}.
+\]
+Consequently, each output token aggregates information from the 
+value vectors according to
+\[
+c_i=\sum_{j=1}^{T}P_{ij}v_j.
+\]
+
+The scaling factor \(1/\sqrt{d_k}\) controls the magnitude of 
+the logits. Assuming mutually independent query and key 
+coordinates with zero mean and unit variance,
+\[
+\operatorname{Var}(q_i^Tk_j)
+=\sum_{\ell=1}^{d_k}
+\operatorname{Var}(q_{i\ell}k_{j\ell})=d_k.
+\]
+Dividing by \(\sqrt{d_k}\) therefore gives unit variance, 
+reducing the tendency of softmax to become saturated as the 
+query-key dimension increases.
+
+Multi-head attention performs this operation independently 
+across \(H\) heads and combines their outputs through an output 
+projection:
+\[
+Y=\operatorname{Concat}(C_1,\ldots,C_H)W_O.
+\]
+Partitioning \(W_O\) into corresponding row blocks gives
+\[
+Y=\sum_{h=1}^{H}P_hXW_{V,h}W_{O,h}.
+\]
+This formulation identifies \(W_{V,h}W_{O,h}\) as the 
+value-output transformation of each head.
+
+Following attention, a two-layer multilayer perceptron (MLP) 
+introduces nonlinear feature transformations. With residual 
+connections, the model computes
+\[
+\begin{aligned}
+U&=X+Y,\\
+F&=\tanh(UW_1+\mathbf{1}b_1^T),\\
+R&=U+FW_2+\mathbf{1}b_2^T.
+\end{aligned}
+\]
+The representation of the QUERY token is subsequently passed 
+to a linear classifier to obtain the class logits \(z\).
+
+
+\subsection{Rank Properties of Attention}
+
+The query-key interaction can be expressed through the bilinear 
+form
+\[
+M_Q=W_QW_K^T,\qquad
+S=\frac{XM_QX^T}{\sqrt{d_k}}.
+\]
+
+\textbf{Proposition 1.}
+The query-key bilinear form and attention logits satisfy
+\[
+\operatorname{rank}(M_Q)\leq d_k,\qquad
+\operatorname{rank}(S)\leq d_k.
+\]
+
+\textbf{Proof.}
+Using the matrix rank inequality
+\[
+\operatorname{rank}(AB)
+\leq\min\{\operatorname{rank}(A),\operatorname{rank}(B)\},
+\]
+and noting that \(W_Q\) and \(W_K\) each have \(d_k\) columns,
+\[
+\operatorname{rank}(W_QW_K^T)
+\leq\min\{\operatorname{rank}(W_Q),
+          \operatorname{rank}(W_K)\}
+\leq d_k.
+\]
+Applying the same inequality to the logits gives
+\[
+\operatorname{rank}(S)
+\leq\min\{\operatorname{rank}(X),
+          \operatorname{rank}(M_Q)\}
+\leq d_k.
+\]
+Thus, the query-key dimension imposes a structural rank 
+constraint on token interactions. \(\square\)
+
+However, this constraint is not necessarily preserved by 
+softmax.
+
+\textbf{Proposition 2.}
+Row-wise softmax can transform a low-rank logits matrix into 
+a full-rank attention matrix.
+
+\textbf{Proof by counterexample.}
+Consider
+\[
+S=
+\begin{pmatrix}
+0&0\\
+0&1
+\end{pmatrix},
+\qquad
+P=
+\begin{pmatrix}
+\frac12&\frac12\\
+\frac1{1+e}&\frac{e}{1+e}
+\end{pmatrix}.
+\]
+Although \(\operatorname{rank}(S)=1\),
+\[
+\det(P)=\frac{e-1}{2(1+e)}>0.
+\]
+Therefore, \(\operatorname{rank}(P)=2\), demonstrating that 
+softmax can increase matrix rank. 
+
+Nevertheless, the underlying representational constraint 
+remains visible in the log-odds:
+\[
+\log\frac{P_{ij}}{P_{iT}}=S_{ij}-S_{iT}.
+\]
+Since subtracting a reference column is a linear 
+transformation of \(S\), the resulting log-odds matrix has 
+rank at most \(d_k\).
+
+Furthermore, attention probabilities satisfy
+\[
+P_{ij}>0,\qquad \sum_{j=1}^{T}P_{ij}=1
+\]
+for finite, unmasked logits. Hence, \(P\) is row-stochastic 
+and satisfies \(P\mathbf{1}=\mathbf{1}\), establishing a 
+connection between attention and Markov-chain theory.
+
+
+\subsection{Spectral Analysis and Low-Rank Approximation}
+
+Singular value decomposition (SVD) represents a matrix 
+\(M\in\mathbb R^{m\times n}\) as
+\[
+M=U\Sigma V^T
+=\sum_{i=1}^{p}\sigma_i u_iv_i^T,
+\qquad p=\min(m,n),
+\]
+where \(\sigma_1\geq\cdots\geq\sigma_p\geq0\).
+
+Retaining the first \(k\) singular components gives the 
+truncated approximation
+\[
+M_k=\sum_{i=1}^{k}\sigma_i u_iv_i^T.
+\]
+
+\textbf{Eckart--Young theorem.}
+The truncated SVD minimizes the Frobenius approximation error 
+among all matrices of rank at most \(k\):
+\[
+\min_{\operatorname{rank}(N)\leq k}\|M-N\|_F
+=\|M-M_k\|_F
+=\sqrt{\sum_{i>k}\sigma_i^2}.
+\]
+
+\textbf{Proof sketch.}
+Any matrix \(N\) of rank at most \(k\) has a null space of 
+dimension at least \(n-k\). Let \(Z\) contain \(n-k\) 
+orthonormal vectors in this null space. Then
+\[
+\|M-N\|_F^2
+\geq\|(M-N)Z\|_F^2
+=\operatorname{tr}(Z^TM^TMZ).
+\]
+By the variational characterization of eigenvalues, this 
+expression is bounded below by the sum of the discarded 
+squared singular values. The truncated SVD achieves this 
+bound through the orthogonality of its singular components. 
+Hence, it is an optimal rank-\(k\) approximation. \(\square\)
+
+To evaluate an alternative approximation of the attention 
+matrix, a Nystr\"om-style method selects \(k\) landmark 
+indices \(I\) and constructs
+\[
+\widetilde P=P_{:,I}(P_{I,I})^+P_{I,:},
+\]
+where \(+\) denotes the Moore--Penrose pseudoinverse. Since 
+\(\operatorname{rank}(\widetilde P)\leq k\), the Eckart--Young 
+theorem provides the comparison
+\[
+\|P-P_k\|_F\leq\|P-\widetilde P\|_F.
+\]
+
+Ordinary matrix rank does not account for the relative 
+magnitudes of singular values. Effective rank addresses 
+this limitation by defining, for a nonzero matrix,
+\[
+p_i=\frac{\sigma_i}{\sum_j\sigma_j},
+\qquad
+r_{\mathrm{eff}}(M)
+=\exp\left(-\sum_{i:p_i>0}p_i\log p_i\right).
+\]
+Since the entropy of these normalized singular values lies 
+between zero and the logarithm of the matrix rank,
+\[
+1\leq r_{\mathrm{eff}}(M)\leq\operatorname{rank}(M).
+\]
+A lower effective rank indicates that the singular values 
+are concentrated in fewer components.
+
+To investigate the intrinsic rank of full fine-tuning updates, 
+define
+\[
+\Delta W_{\mathrm{full}}=W_{\mathrm{full}}-W_0.
+\]
+For a nonzero update, the fraction of singular-value energy 
+captured by its first \(r\) components is
+\[
+E(r)=\frac{\sum_{i=1}^{r}\sigma_i^2}
+{\sum_{i=1}^{p}\sigma_i^2}.
+\]
+From the Eckart--Young theorem,
+\[
+\frac{\|\Delta W_{\mathrm{full}}-\Delta W_r\|_F}
+{\|\Delta W_{\mathrm{full}}\|_F}
+=\sqrt{1-E(r)},
+\]
+where \(\Delta W_r\) denotes the optimal rank-\(r\) 
+approximation.
+
+These measures are used to analyze attention-related matrices 
+and full fine-tuning updates. A high energy fraction at a 
+small rank supports the hypothesis that low-rank adaptation 
+may be sufficient, although accurate matrix approximation 
+does not guarantee equivalent predictive performance.
+
+
+\subsection{Low-Rank Adaptation (LoRA)}
+
+LoRA adapts a pretrained weight matrix by parameterizing its 
+update as
+\[
+W=W_0+\Delta W,\qquad
+\Delta W=cBA,\qquad c=\frac{\alpha}{r},
+\]
+where
+\[
+W_0\in\mathbb R^{d_{\mathrm{out}}\times d_{\mathrm{in}}},
+\quad
+B\in\mathbb R^{d_{\mathrm{out}}\times r},
+\quad
+A\in\mathbb R^{r\times d_{\mathrm{in}}}.
+\]
+The original weights remain frozen while only \(A\) and \(B\) 
+are optimized. By the matrix rank inequality,
+\[
+\operatorname{rank}(\Delta W)
+=\operatorname{rank}(cBA)\leq r.
+\]
+Thus, LoRA restricts the rank of the weight update rather than 
+the rank of the adapted weight matrix.
+
+The number of trainable parameters for an adapted matrix 
+changes from
+\[
+N_{\mathrm{full}}=d_{\mathrm{out}}d_{\mathrm{in}}
+\]
+to
+\[
+N_{\mathrm{LoRA}}=r(d_{\mathrm{in}}+d_{\mathrm{out}}).
+\]
+
+If a target update \(\Delta W^*\) has rank \(k\leq r\), its 
+compact SVD gives
+\[
+\Delta W^*=U_k\Sigma_kV_k^T.
+\]
+For \(c\neq0\), choosing
+\[
+B=\frac{1}{c}U_k\Sigma_k,\qquad A=V_k^T
+\]
+and zero-padding the factors if \(r>k\) yields 
+\(cBA=\Delta W^*\). Therefore, LoRA can exactly represent any 
+update whose rank does not exceed the adapter rank, although 
+successful optimization is not guaranteed.
+
+For a column-vector input \(x\), the merged and unmerged 
+forward transformations are equivalent:
+\[
+h=(W_0+cBA)x=W_0x+cB(Ax).
+\]
+The factorized adapter computation requires approximately
+\(2r(d_{\mathrm{in}}+d_{\mathrm{out}})\) FLOPs per input, 
+compared with approximately
+\(2d_{\mathrm{in}}d_{\mathrm{out}}\) FLOPs for multiplying 
+an explicitly constructed dense update by \(x\). These counts 
+exclude the common base transformation, scaling and addition.
+Once merged, the adapted matrix requires no separate adapter 
+computation during inference.
+
+For the row-token convention used in attention, the 
+corresponding update is transposed:
+\[
+W_Q=W_{Q,0}+cA_Q^TB_Q^T,
+\]
+with the same formulation applied to \(W_V\).
+
+\paragraph{Gradient derivation.}
+
+Let \(g=\partial L/\partial h\) be the upstream gradient and 
+define the intermediate representation \(u=Ax\). The forward 
+transformation becomes
+\[
+h=W_0x+cBu.
+\]
+Applying the chain rule and the standard matrix multiplication 
+gradient identities gives
+\[
+\nabla_B L=cgu^T=cg(Ax)^T.
+\]
+Similarly,
+\[
+\nabla_u L=cB^Tg,
+\]
+and since \(u=Ax\),
+\[
+\nabla_A L=(\nabla_u L)x^T=cB^Tgx^T.
+\]
+These gradients allow the low-rank factors to be trained 
+without updating the pretrained weights.
+
+\paragraph{Initialization and scaling.}
+
+LoRA initializes \(B_0=0\) and samples \(A_0\) from a Gaussian 
+distribution. Substitution into the previous expressions gives
+\[
+\Delta W_0=0,\qquad
+\nabla_A L=0,\qquad
+\nabla_B L=cg(A_0x)^T.
+\]
+The gradient of \(B\) is generally nonzero, allowing adaptation 
+to begin while initially preserving the pretrained model.
+
+Let \(G=\nabla_W L\) denote the effective weight gradient at 
+initialization. The first simultaneous SGD step with learning 
+rate \(\eta\) gives
+\[
+B_1=-\eta cGA_0^T,\qquad A_1=A_0.
+\]
+Consequently,
+\[
+\begin{aligned}
+\Delta W_1
+&=cB_1A_1\\
+&=-\eta c^2GA_0^TA_0\\
+&=-\eta\left(\frac{\alpha}{r}\right)^2GA_0^TA_0.
+\end{aligned}
+\]
+Therefore, keeping \(\alpha/r\) constant does not necessarily 
+preserve the first update magnitude when the adapter rank 
+changes. Exact invariance additionally requires conditions 
+such as preserving the Gram matrix \(A_0^TA_0\), with the 
+initial gradient and learning rate held fixed.
+
+
+\subsection{Differentiation, Optimization and Numerical Verification}
+
+The gradients of the model are derived manually using the 
+chain rule. For a matrix multiplication \(Y=AB\), let 
+\(G_Y=\partial L/\partial Y\). From
+\[
+dY=(dA)B+A(dB)
+\]
+and the Frobenius inner product
+\[
+dL=\operatorname{tr}(G_Y^TdY),
+\]
+rearranging the trace terms gives
+\[
+G_A=G_YB^T,\qquad G_B=A^TG_Y.
+\]
+These identities provide reusable differentiation rules for 
+the attention, MLP and LoRA transformations.
+
+For softmax, differentiating its normalized exponential 
+expression gives
+\[
+\frac{\partial p_i}{\partial z_j}
+=p_i(\delta_{ij}-p_j),
+\]
+and hence
+\[
+J_{\mathrm{softmax}}=\operatorname{diag}(p)-pp^T.
+\]
+
+Applying these rules to attention produces
+\[
+\begin{aligned}
+G_P&=G_CV^T, & G_V&=P^TG_C,\\
+G_Q&=\frac{G_SK}{\sqrt{d_k}}, &
+G_K&=\frac{G_S^TQ}{\sqrt{d_k}},
+\end{aligned}
+\]
+where the gradient of each softmax row is computed as
+\[
+g_s=p\odot\left(g_p-(p^Tg_p)\mathbf{1}\right).
+\]
+The projection gradients then follow as
+\[
+G_{W_Q}=X^TG_Q,\quad
+G_{W_K}=X^TG_K,\quad
+G_{W_V}=X^TG_V.
+\]
+
+The MLP gradients follow from the same matrix multiplication 
+rules and the elementwise derivative
+\[
+\frac{d}{dz}\tanh(z)=1-\tanh^2(z).
+\]
+Gradient contributions from residual connections and multiple 
+attention heads are accumulated through the chain rule.
+
+The modular addition task is formulated as multiclass 
+classification. Given classifier logits \(z\), predicted 
+probabilities \(p\) and a one-hot target \(t\), the cross-entropy 
+loss and its gradient are
+\[
+L=-\sum_{i=1}^{q}t_i\log p_i
+=\log\left(\sum_{j=1}^{q}e^{z_j}\right)-z_y,
+\qquad
+\nabla_z L=p-t,
+\]
+where \(y\) is the correct class.
+
+Training minimizes the average empirical loss
+\[
+\mathcal J(\theta)=\frac1N\sum_{i=1}^{N}L_i(\theta)
+\]
+through gradient-based parameter updates. For full-gradient 
+descent,
+\[
+\theta_{k+1}=\theta_k-\eta\nabla\mathcal J(\theta_k).
+\]
+
+Under the \(L_s\)-smoothness assumption, substituting this 
+update into the descent lemma gives
+\[
+\mathcal J(\theta_{k+1})
+\leq\mathcal J(\theta_k)
+-\eta\left(1-\frac{L_s\eta}{2}\right)
+\|\nabla\mathcal J(\theta_k)\|_2^2.
+\]
+This guarantees sufficient decrease for an appropriate 
+learning rate but does not guarantee convergence to a global 
+minimum, since neural network and LoRA objectives are 
+generally nonconvex.
+
+Finally, analytical gradients are verified using central 
+finite differences. Subtracting the Taylor expansions of 
+\(f(x+h)\) and \(f(x-h)\) gives
+\[
+f'(x)=\frac{f(x+h)-f(x-h)}{2h}+O(h^2).
+\]
+The numerical gradient of an individual parameter is therefore
+\[
+(g_{\mathrm{num}})_i=
+\frac{L(\theta+he_i)-L(\theta-he_i)}{2h}.
+\]
+Its agreement with the analytical gradient is measured by
+\[
+\operatorname{RelErr}=
+\frac{\|g_{\mathrm{analytic}}-g_{\mathrm{num}}\|_2}
+{\max\left(
+\|g_{\mathrm{analytic}}\|_2+
+\|g_{\mathrm{num}}\|_2,\epsilon
+\right)},
+\]
+where \(\epsilon\) prevents division by zero. Following the 
+assignment requirements, gradient verification uses float64 
+arithmetic and requires a relative error below \(10^{-6}\).

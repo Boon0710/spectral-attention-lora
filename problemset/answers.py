@@ -209,20 +209,13 @@ def answer(task, reference=False):
         return dict(M=m,Y=y,s=np.linalg.svd(m,compute_uv=False))
     p = softmax(d["Z"])
     size = len(p)
-    system = p.T-np.eye(size)
     if reference:
         # The positive fixture has a unique stationary distribution.
+        system = p.T-np.eye(size)
         pi = np.linalg.lstsq(np.vstack((system,np.ones(size))),np.r_[np.zeros(size),1.],rcond=None)[0]
         radius = 1.
     else:
-        system[-1] = 1
-        logits = d["Z"]
-        if np.array_equal(logits,logits.T) and np.array_equal(
-            np.sort(logits,axis=1), np.broadcast_to(np.sort(logits[0]),logits.shape)
-        ):
-            pi = np.full(size,1/size)
-        else:
-            pi = np.linalg.solve(system,np.r_[np.zeros(size-1),1.])
+        pi = sp.stationary(p)
         radius = np.max(np.abs(np.linalg.eigvals(p)))
     # Exact spectra for the uniform and symmetric nearly-identity fixtures.
     singular = np.linalg.svd(p,compute_uv=False)

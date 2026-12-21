@@ -1,0 +1,12 @@
+test_all_adversarial_fixtures (test_capstone.MathematicalChecks) ... ok
+test_every_parameter_and_input_for_each_head_count (test_capstone.MathematicalChecks) ... ok
+test_first_update_rank_check_can_fail_for_every_adapter_rank (test_capstone.MathematicalChecks) ... ok
+test_seeded_disjoint_pairs (test_capstone.MathematicalChecks) ... ok
+test_stationary_vector_of_nearly_reducible_chains (test_capstone.MathematicalChecks) ... ok
+test_targeted_mutants (test_capstone.MathematicalChecks) ... ok
+test_wrong_answers_are_rejected (test_capstone.MathematicalChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.121s
+
+OK

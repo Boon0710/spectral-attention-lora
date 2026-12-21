@@ -1,0 +1,77 @@
+\section{Motivation and Link to the Syllabus}
+\subsection{Motivation}
+Self-attention, a fundamental component of Transformers, allows 
+each element in a sequence to selectively aggregate information 
+from other elements. Although the construction of attention logits 
+from query and key matrices imposes an upper bound on their rank, 
+this property is not necessarily preserved after applying softmax. 
+Investigating this relationship provides insight into the 
+representational capabilities, limitations and potential for 
+low-rank approximation of attention.
+
+Adapting pretrained models through full fine-tuning can be 
+computationally expensive. Low-Rank Adaptation (LoRA) addresses 
+this problem by freezing the original weights and expressing 
+their updates as products of two smaller trainable matrices. 
+This approach is motivated by the hypothesis that weight updates 
+required for model adaptation have a relatively low intrinsic rank.
+
+This project investigates the spectral properties of attention 
+and LoRA by implementing a self-attention-based neural network 
+from scratch using NumPy and training it on a synthetic modular 
+addition task. Singular value decomposition (SVD) is used to 
+analyze attention-related matrices and full fine-tuning weight 
+updates, evaluate low-rank approximations and investigate the 
+effectiveness of different LoRA ranks. The project emphasizes 
+mathematical correctness through manual gradient derivation, 
+numerical gradient verification and automatically checkable 
+problems, connecting theoretical results with computational 
+observations.
+\subsection{Link to the syllabus}
+This project combines several mathematical topics covered in the Mathematics of Computing course, particularly linear algebra, matrix calculus, numerical analysis and optimization.
+
+Matrix algebra and linear independence, introduced in Week 1, 
+provide the foundation for constructing query, key and value 
+representations through matrix multiplication and measuring token 
+compatibility through dot products. Interpreting matrix products 
+as sums of rank-one outer products also helps explain the rank 
+bounds of attention logits and the low-rank factorization used 
+in LoRA.
+
+Inner products, norms, orthogonality and projections, covered in 
+Week 2, provide the tools for evaluating approximation quality. 
+The Frobenius norm quantifies the difference between an original 
+matrix and its low-rank approximation, while the orthogonality 
+of singular vectors allows individual singular components and 
+their contributions to be examined independently.
+
+The strongest connection is to eigenvalues, SVD and low-rank 
+approximation, studied in Week 3. SVD is used to analyze the 
+query-key bilinear form, the value-output transformation and 
+full fine-tuning weight updates. The Eckart--Young theorem 
+establishes the minimum approximation error achievable at a 
+given rank, providing a theoretical reference for evaluating 
+attention approximations. The singular-value distribution 
+also reveals the intrinsic dimensionality of weight updates 
+and motivates LoRA, while the Moore--Penrose pseudoinverse 
+provides the foundation for Nystr\"om-style approximation.
+
+Matrix calculus and numerical differentiation, covered in 
+Weeks 4--6, are applied to manually derive the gradients of 
+attention, the MLP, the loss function and LoRA parameters using 
+the chain rule. Central finite differences verify these analytical 
+gradients, connecting Taylor expansions and numerical 
+differentiation with neural network training.
+
+Finally, the optimization topics covered in Weeks 7--9 provide 
+the foundation for model training. Gradient-based methods minimize 
+the classification loss, while convexity, smoothness and the 
+descent lemma explain the conditions under which gradient descent 
+provides theoretical guarantees, despite the generally nonconvex 
+training objective. LoRA introduces a rank constraint on weight 
+updates, establishing a conceptual connection to constrained 
+optimization. First-order methods such as stochastic gradient 
+descent and Adam provide practical approaches for optimizing 
+the original model and its low-rank adapters.
+
+Overall, the project integrates mathematical concepts from different parts of the syllabus into a single machine learning system, demonstrating how linear algebra, differentiation, numerical verification and optimization work together in modern deep learning.
