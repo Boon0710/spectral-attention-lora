@@ -58,9 +58,7 @@ Each command takes a few seconds on a laptop. On Apple Silicon, NumPy may print 
 | [`docs/presentation.pdf`](docs/presentation.pdf) | Slides of the 15-minute presentation |
 | [`docs/implementation_guide.md`](docs/implementation_guide.md) | Derivations and worked solutions of all 20 problems |
 | [`docs/discovery_log.md`](docs/discovery_log.md) | Hypotheses, dead ends and insights |
-| [`docs/requirements_matrix.md`](docs/requirements_matrix.md) | Where each course requirement is met |
-| [`docs/defense_notes.md`](docs/defense_notes.md) | Questions for the oral defense |
-| `project_requirement/` | Course guideline and the specifications given to the AI tool |
+| `project_requirement/` | The course guideline |
 
 To check one problem, call `generate(problem_id, seed, variant)` from `problemset.tasks` and pass a dictionary with the fields named in the statements to `problemset.checkers.check(submission, task)`. The runner prints the name of every failing invariant.
 
